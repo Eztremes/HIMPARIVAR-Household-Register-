@@ -1,0 +1,387 @@
+﻿@model List<MyApp.Models.RegisterTable>
+
+<style>
+    .content {
+        border-radius: 5px;
+        border: 1px solid black;
+        margin-left: 190px;
+        margin-right: -70px;
+        margin-top: 70px;
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s;
+    }
+
+        .content.expanded {
+            margin-left: 0;
+        }
+
+    .form-group {
+        margin-bottom: 60px; /* Space below each label */
+    }
+
+    .card {
+        border: 1px solid black;
+        padding: 10px;
+    }
+
+    .card-header {
+    }
+</style>
+
+<div class="content" id="content">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-folder-open"></i>
+            <strong>परिवार परिवर्तन करने का फार्म</strong>
+            <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <label class="form-label">परिवार संख्या <span style="color: red;">*</span></label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-list-numeric"></i></span>
+            <select class="form-select" id="userDropdown" required>
+                <option value="">-- Select --</option>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var user in Model)
+                    {
+                        <option value="@user.Id">@user.HeadNameEnglish , @user.GuardianName, @user.Id</option>
+                    }
+                }
+                else
+                {
+                    <option colspan="2" class="text-center text-muted">कोई उपयोगकर्ता नहीं मिला।</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="col-sm-12">
+        <hr class="hrseperator">
+    </div>
+    <div class="col-sm-12 col-md-8">
+        <label for="usr">
+            <strong>परिवार संख्या:</strong>
+            <strong><span style ="color: red;" id="Id"></span></strong>
+        </label>
+    </div>
+    <div class="col-sm-12">
+        <hr class="hrseperator">
+    </div>
+
+    <!-- User Details Section -->
+    <div id="userDetails" class="card">
+        <div style="text-align: right">
+            <input type="button" value="परिवार सम्पादित करे (Edit Details)" id="editButton" style="font-weight:bold" />
+        </div>
+        <div class="row">
+
+            <div class="form-group col-sm-4">
+                <label for="usr">मुखिया का नाम:</label>
+                <br />
+                <strong><span id="HeadNameEnglish"></span></strong>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">परिवार का मोबाइल नंबर:</label>
+                <br />
+                <b><span id="MobileNumber"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">मकान न. :</label>
+                <br />
+                <b><span id="HouseNumber"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">परिवार की आर्थिक स्थिति :</label>
+                <br />
+                <strong><span id="EconomicsStatus"></span></strong>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">वर्ग:</label>
+                <br />
+                <b><span id="Category"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">उपवर्ग :</label>
+                <br />
+                <b><span id="SubCategory"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">राशन कार्ड न. :</label>
+                <br />
+                <b><span id="RationCardNumber"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">कुल सदस्य (स्थानांतरित एवं मृत सदस्यों सहित):</label>
+                <br />
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">टिप्पणियां :</label>
+                <br />
+                <b><span id="Comments"></span></b>
+            </div>
+            <div class="form-group col-sm-4">
+                <label for="usr">दस्तावेज़:</label>
+                <br />
+                <b><span id="DocumentPath"></span></b>
+                <a href="/EditParivar/DownloadFile/">Download Bonafide Document</a>  <!-- ✅ Use 'Model' -->
+            </div>
+          
+            <div class="row" style="display:none">
+                <div class="form-group col-sm-4">
+                    <label for="usr">मुखिया का नाम:</label>
+                    <br />
+                    <strong><span id="Village"></span></strong>
+                </div>
+                <div class="form-group col-sm-4">
+                    <label for="usr">मुखिया का नाम:</label>
+                    <br />
+                    <strong><span id="Address"></span></strong>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-auto">
+                <button class="btn btn-outline-success custom-btn">मौजूद सदस्य की जाँच करें</button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-outline-success custom-btn">स्थानांतरित और मृत सदस्यों की जांच करें</button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-outline-success custom-btn">परिवार सदस्यों का विभाजन करें (Member Separation)</button>
+            </div>
+            <div class="col-auto mt-2">
+                <button class="btn btn-outline-success custom-btn">मौजूद पशुओं की जाँच करें (Add Cattle)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12">
+        <hr class="hrseperator">
+    </div>
+
+
+    <!-- Edit Form (Initially hidden) -->
+    <form id="editForm" asp-controller="Register" asp-action="UpdateUserDetails" method="post" style="display:none" class="card p-3 mt-3"> <input type="hidden" name="Id" id="userId" />
+
+
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <label class="form-label">गाँव <span style="color: red;">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-home"></i></span>
+                    <select class="form-select" name="Village" required>
+                        <option value="">-- Select --</option>
+                        <option value="Village1">Village1</option>
+                        <option value="Village2">Village2</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label for="usr">मुखिया चुनें: (यह उम्र के हिसाब से है)</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control"  name="HeadNameEnglish" />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">परिवार का मोबाइल न.</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input type="text" class="form-control"  name="FamilyMobileNumber" />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">मकान न. <span style="color: red;">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-house"></i></span>
+                    <input type="text" class="form-control" name="HouseNumber" required />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">परिवार की आर्थिक स्थिति <span style="color: red;">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                    <select class="form-select" id="categoryDropdown" name="EconomicsStatus" onchange="toggleBPLFields()">
+                        <option value="">--Select--</option>
+                        <option value="APL">APL</option>
+                        <option value="BPL">BPL</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Hidden BPL Fields -->
+            <div id="bplFields" class="col-md-3 mb-4" style="display: none;">
+                <label class="form-label">BPL संख्या *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                    <input type="text" class="form-control" name="BPLNumber" placeholder="BPL संख्या दर्ज करें" required />
+                </div>
+            </div>
+            <div id="bplFieldsYear" class="col-md-3 mb-4" style="display: none;">
+                <label class="form-label">बीपीएल समीक्षा वर्ष *</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    <input type="date" class="form-control"  name="BPLSameekshaYear" />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">वर्ग <span style="color: red;">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-list"></i></span>
+                    <select class="form-select" name="Category">
+                        <option selected="selected" value="">-- Select --</option>
+                        <option value="अन्य पिछड़ा वर्ग">अन्य पिछड़ा वर्ग</option>
+                        <option value="अनुसूचित जन जाति">अनुसूचित जन जाति</option>
+                        <option value="अनुसूचित जाति">अनुसूचित जाति</option>
+                        <option value="अल्पसंख्यक">अल्पसंख्यक</option>
+                        <option value="सामान्य">सामान्य</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <label class="form-label">उपवर्ग</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-th"></i></span>
+                    <input type="text" class="form-control"  name="SubCategory" />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">राशन कार्ड न.</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-file-alt"></i></span>
+                    <input type="text" class="form-control" name="RationCardNumber" />
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">घर का पता</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-home"></i></span>
+                    <textarea class="form-control"  name="Address"></textarea>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">दस्तावेज़ (Declaration & Report) <span style="color: red;">*</span></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-file-pdf"></i></span>
+                    <input type="file" class="form-control"  name="DocumentPath" />
+
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <label class="form-label">टिप्पणियां</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-comment"></i></span>
+                    <textarea class="form-control" id="formcomments" name="Comments"></textarea>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-outline-success" id="update">Update</button>
+
+        <button type="button" class="btn btn-outline-danger" id="cancelEdit">Cancel</button>
+    </form>
+</div>
+<script>
+    document.getElementById("userDropdown").addEventListener("change", function () {
+    var userId = this.value;
+    if (userId) {
+        fetch(`/Register/GetUserDetails?id=${userId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    document.getElementById("Id").textContent = data.id;
+                    document.getElementById("HeadNameEnglish").textContent = data.familyhead;
+                    document.getElementById("MobileNumber").textContent = data.mobileNumber;
+                    document.getElementById("HouseNumber").textContent = data.houseNumber;
+                    document.getElementById("EconomicsStatus").textContent = data.economicsStatus;
+                    document.getElementById("Category").textContent = data.category;
+                    document.getElementById("SubCategory").textContent = data.subCategory;
+                    document.getElementById("RationCardNumber").textContent = data.rationCardNumber;
+                    document.getElementById("Comments").textContent = data.comments;
+                    document.getElementById("DocumentPath").textContent = data.documentPath;
+                      document.getElementById("Address").textContent = data.address;
+                      document.getElementById("Village").textContent = data.village;
+
+
+                    // Populate Edit Form Fields
+                    document.getElementById("userId").value = userId;
+                      document.querySelector('[name="Village"]').value = data.village;
+                      document.querySelector('[name="Address"]').value = data.address;
+                     document.querySelector('[name="HeadNameEnglish"]').value = data.familyhead;
+                    document.querySelector('[name="FamilyMobileNumber"]').value = data.mobileNumber;
+                    document.querySelector('[name="HouseNumber"]').value = data.houseNumber;
+                    document.querySelector('[name="EconomicsStatus"]').value = data.economicsStatus;
+                    document.querySelector('[name="Category"]').value = data.category;
+                    document.querySelector('[name="SubCategory"]').value = data.subCategory;
+                    document.querySelector('[name="RationCardNumber"]').value = data.rationCardNumber;
+                    document.querySelector('[name="Address"]').value = data.address;
+                    document.querySelector('[name="DocumentPath"]').value = data.documentPath;
+                    document.querySelector('[name="Comments"]').value = data.comments;
+
+                    document.getElementById("userDetails").style.display = "block";
+                    document.getElementById("editForm").style.display = "none";
+                }
+            })
+            .catch(error => console.error('Error fetching user details:', error));
+    } else {1dqx    ls").style.display = "none";
+        document.getElementById("editForm").style.display = "none";
+    }
+  });
+
+        // Show edit form when button is clicked
+        document.getElementById("editButton").addEventListener("click", function () {
+            document.getElementById("userDetails").style.display = "none"; // Hide user details section
+            document.getElementById("editForm").style.display = "block";   // Show edit form
+            window.scrollTo({ top: document.getElementById("editForm").offsetTop, behavior: 'smooth' });
+        });
+
+        // Handle form submission via AJAX
+             document.getElementById("editForm").addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    var formData = new FormData(this);
+
+                    // 🔍 Debugging: Log form data
+                    for (var pair of formData.entries()) {
+                        console.log(pair[0] + ": " + pair[1]);
+                    }
+
+                    fetch("/Register/UpdateUserDetails", {
+                        method: "POST",
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert("User details updated successfully!");
+                            location.reload();
+                        } else {
+                            alert("Error: " + data.message);
+                        }
+                    })
+                    .catch(error => console.error("Error updating user details:", error));
+                });
+        // Cancel edit form
+        document.getElementById("cancelEdit").addEventListener("click", function () {
+            document.getElementById("editForm").style.display = "none";
+            document.getElementById("userDetails").style.display = "block";
+        });
+
+        // Toggle BPL Fields if needed
+        function toggleBPLFields() {
+            var economicsStatus = document.querySelector('[name="EconomicsStatus"]').value;
+            if (economicsStatus === "BPL") {
+                document.getElementById("bplFields").style.display = "block";
+                document.getElementById("bplFieldsYear").style.display = "block";
+            } else {
+                document.getElementById("bplFields").style.display = "none";
+                document.getElementById("bplFieldsYear").style.display = "none";
+            }
+        }
+
+        // Ensure BPL fields are toggled when the dropdown changes
+        document.querySelector('[name="EconomicsStatus"]').addEventListener("change", toggleBPLFields);
+
+</script>

@@ -1,0 +1,96 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.content {
+    background-color: red;
+    margin-left: 17%; /* Offset for sidebar */
+    margin-right: -6%; /* Removed negative margin */
+    margin-top: 6%; /* Avoid overlap with fixed navbar */
+    padding: 20px;
+    background-color: aliceblue;
+    transition: margin-left 0.3s ease-in-out;
+    max-width: 100%;
+}
+
+    .content.expanded {
+        margin-left: 0;
+    }
+
+.centered {
+    text-align: center;
+}
+
+.card {
+    border-radius: 40px;
+    color: darkblue;
+    padding: 15px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
+}
+
+.content-wrapper {
+    margin-top: 60px; /* Adjust based on navbar height */
+}
+
+#newFamilyFor {
+    display: none;
+    margin-top: 20px;
+}
+
+.cards {
+    padding: 10px;
+    border: 0.5px solid darkblue;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.row {
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    .content {
+        margin-left: 10%;
+        padding: 15px;
+    }
+
+    .card {
+        border-radius: 30px;
+        padding: 12px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .content {
+        margin-left: 0;
+        padding: 10px;
+    }
+
+    .card, .cards {
+        border-radius: 20px;
+        padding: 10px;
+    }
+
+    .row {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .content {
+        padding: 8px;
+        margin-top: 50px;
+    }
+
+    .card, .cards {
+        border-radius: 15px;
+        padding: 8px;
+    }
+}

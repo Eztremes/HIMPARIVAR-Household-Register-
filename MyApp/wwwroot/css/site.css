@@ -1,0 +1,121 @@
+
+body {
+    background-color: #f8f6f2;
+    font-family: Arial, sans-serif;
+}
+
+.login-container {
+    width: 400px;
+    background: white;
+    padding: 30px;
+    padding-top: 0.5px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    margin: auto;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+    .login-container img {
+        width: 140px;
+        margin-bottom: 2px;
+    }
+
+h2 {
+    color: darkblue;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    background: white;
+    margin-bottom: 10px;
+}
+
+    .input-group i {
+        padding: 8px;
+        background: #eee;
+        border-radius: 5px 0 0 5px;
+    }
+
+input {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: 8px;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.captcha-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eee;
+    padding: 8px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+    .captcha-box span {
+        color: red;
+        padding: 5px;
+    }
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.signin-button {
+    background-color: green;
+}
+
+    .signin-button:hover {
+        background-color: darkgreen;
+    }
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.back-button {
+    background-color: red;
+    flex: 1;
+    margin-right: 20px;
+}
+
+    .back-button:hover {
+        background-color: darkred;
+    }
+
+.registration-button {
+    background-color: blue;
+    flex: 1;
+    margin-left: 20px;
+  
+}
+
+    .registration-button:hover {
+        background-color: darkblue;
+    }
+

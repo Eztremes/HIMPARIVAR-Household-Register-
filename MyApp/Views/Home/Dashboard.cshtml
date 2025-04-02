@@ -1,0 +1,186 @@
+﻿
+    <style>
+       
+
+        /* Main Content Section */
+        .content {
+            border: 0.5px solid black;
+            border-radius: 10px;  
+            margin-left: 200px; /* Offset for sidebar */
+            margin-top: 70px; /* Avoid overlap with fixed navbar */
+            padding: 20px;
+        background-color: whitesmoke;
+            margin-right: -50px;
+            transition: margin-left 0.3s;
+            
+           
+        }
+
+          .content.expanded {
+                margin-left: 0;
+            }
+
+        
+
+        /* Dashboard Title Centering */
+        .centered {
+            text-align: center;
+        }
+
+        .green-text {
+            color: green;
+        }
+
+       
+        /* Card Styles */
+        .card {
+            border-radius: 30px;
+            color: darkblue;
+            border: 0.5px solid darkblue;
+        }
+
+       
+
+        /* White Button Styles with Black Border */
+        .btn-white {
+            background-color: white;
+            color: black;
+            border: 0.5px solid black; /* Black border */
+        }
+
+            .btn-white:hover {
+                background-color: green; /* Green on hover */
+                color: white; /* Text color change to white on hover */
+            }
+
+        .family-container {
+            margin-left: 200px; /* Offset for sidebar */
+            margin-top: 10px; /* Avoid overlap with fixed navbar */
+            padding: 20px;
+        background-color: whitesmoke;
+            margin-right: -50px;
+            transition: margin-left 0.3s;
+            border: 1px solid black;
+            border-radius:10px;
+        }
+
+            .family-container.expanded {
+                margin-left: 0;
+            }
+
+            .card-header{
+                border: 0.5px solid black;
+                background-color:white;
+                padding:10px;
+               
+                
+            }
+
+    </style>
+   
+            <!-- Main Content -->
+            <div class="content" id="content">
+                <!-- Dashboard Title Section -->
+                <div class="centered">
+                    <h2 class="green-text">Panchayat Secretary Dashboard</h2>
+                    <h7>Monitor Panchayat Data and various services for Panchayat Secretaries at a glance</h7>
+                </div>
+
+                <!-- Cards Row -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-person-plus fs-1"></i>
+                    <i class="fa-solid fa-user-lock" style="font-size: 40px";></i>
+                                <h5 class="card-title">eKYC of Members</h5>
+                                <a href="#" class="btn btn-white">eKYC</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                    <i class="fa-solid fa-calendar-days " style="font-size: 40px" ;></i>
+                                <h5 class="card-title">Date of Birth Correction</h5>
+                                <a href="#" class="btn btn-white">Correct DOB</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                    <i class="fa-solid fa-user-lock" style="font-size: 40px" ;></i>
+                                <h5 class="card-title">Update Ration Card</h5>
+                                <a href="#" class="btn btn-white">Update Ration</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                    <i class="fa-solid fa-file-lines" style="font-size: 40px" ;></i>
+                                <h5 class="card-title">Ration Card (eKYC)</h5>
+                                <a href="#" class="btn btn-white">Ration/eKYC</a>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+            </div> 
+      
+    
+       <!--SECOND CONTENT -->
+
+    <div class="family-container" id="family">
+              <div class="card-header ">
+                    <a href="#families" class="nav-link dropdown-toggle" data-bs-toggle="collapse">
+                         <i class="fa-solid fa-id-card" style="font-size: 20px; margin-right: 8px;" ;></i>
+                         <strong>Family Data </strong>
+                         <i class="arrow-icon bi bi-chevron-down"></i>
+        
+                     </a>
+              </div>
+        
+      <div class="collapse-show" id="families">
+
+
+        
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                    <h5 class="card-title"> <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;" ;></i>Total Famlies</h5>
+                        <a href="#" class="btn btn-white">51</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                    <h5 class="card-title"> <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members</h5>
+                        <a href="#" class="btn btn-white">66</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                    <h5 class="card-title"> <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members With Aadhar</h5>
+                        <a href="#" class="btn btn-white">10</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                    <h5 class="card-title"> <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members with Aadhar eKYC Verified</h5>
+                        <a href="#" class="btn btn-white">7</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      </div>
+
+    </div>
+   
