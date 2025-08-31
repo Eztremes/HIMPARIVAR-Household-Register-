@@ -1,0 +1,587 @@
+﻿@model MyApp.Models.Member
+
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+        border: 1px solid black;
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 70px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+    .content-wrapper {
+        margin-top: 60px;
+    }
+
+        .content.expanded {
+            margin-left: 50px;
+        }
+
+</style>
+
+
+<div class="content" id="content">
+
+  <form asp-action="SeparateParivarData" method="post">
+    <div class="col-sm-12">
+        <div class="card mt-0">
+            <div class="card-header">
+                <i class="fas fa-folder-open"></i>&nbsp;<strong>Parivar Separation Module</strong>
+
+            </div>
+            <div class="card-body">
+                
+
+                    <div id="ParivarDetails">
+
+                        <div class="row">
+                               <div class="col-sm-12 col-md-5 ms-2" style="border: 1px solid black;">
+                                <div class="row">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-user"></i>&nbsp;<strong>परिवार की सूचना</strong></h6>
+                                    </div>
+
+                                    @*Parivar Id dropdown button *@
+
+                                    <div class="form-group col-sm-6">
+                                        <label>परिवार</label>
+                                        <div class="combo-input">
+                                            <i class="fas fa-sitemap"></i>
+                                            <select asp-for="ParivarId" class="form-control" asp-items="ViewBag.ParivarList" id="parivarDropdown" onchange="onParivarSelect(this)">
+                                                <option value="">परिवार चुनें</option>
+                                            </select>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">ग्राम</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="Village" class="form-control" disabled />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">आर्थिक स्तर</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="EconomicsSatus" class="form-control" disabled />
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">बी.पी.एल. संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="BPLNo" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">निवास संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="HouseNumber" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6" style="display: none">
+                                        <label for="usr">सत्यापन स्थिति</label>
+                                        <div class="input-group">
+                                            असत्यापित
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">जाति</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="Caste" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">निवास का दर्जा</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="RegistrationBasis" class="form-control" disabled />
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">राशनकार्ड संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="RationCard" class="form-control" disabled />
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-12 mb-4">
+                                        <label for="usr">निवास का पता</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input type="text" id="Address" class="form-control" disabled />
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                               
+
+@*--------------------------------------------------------------------Second Form--------------------------------------------*@
+
+                                <div class="col-sm-12 col-md-6 ms-md-5 mb-2" style="border: 1px solid black;">
+
+                                    <div class="row ">
+                                        <div class="card-header">
+                                        <h6><i class="fas fa-people-arrows"></i>&nbsp;<strong>अलग हुए परिवार की सूचना</strong></h6>
+                                    </div>
+
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">ग्राम</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <select name="Village" placeholder="Enter Village" class="form-control form-select " required>
+                                                <option value="Select">-- Select --</option>
+                                                <option value="Village1">TestVillage</option>
+                                                <option value="Village2">TestVillage1</option>
+
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">आर्थिक स्तर</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                                <select name="EconomicsStatus" class="form-control form-select">
+                                                <option value="0">-- Select --</option>
+                                                    <option selected="selected" value="ए०पी०एल०">ए०पी०एल०</option>
+                                                    <option value="बी०पी०एल०">बी०पी०एल०</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">बी.पी.एल. संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input  class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">निवास संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input name="HouseNumber" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+
+                                    
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">जाति</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <select name="Category" class="form-control form-select" required>
+                                               <option value="0">-- Select --</option>
+                                               <option value="अन्य पिछड़ा वर्ग">अन्य पिछड़ा वर्ग</option>
+                                                <option value="अनुसूचित जन जाति">अनुसूचित जन जाति</option>
+                                                <option value="अनुसूचित जाति ">अनुसूचित जाति </option>
+                                                 <option value="अल्पसंख्यक">अल्पसंख्यक</option>
+                                                 <option value="सामान्य">सामान्य</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">निवास का दर्जा</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <select name="RegistrationBasis" class="form-control form-select" required>
+                                                <option value="Select">Select</option>
+                                                    <option value="स्थाई">स्थाई</option>
+                                                    <option value="अस्थाई">अस्थाई</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-sm-6">
+                                        <label for="usr">राशनकार्ड संख्या</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <input name="RationCardNumber" type="text" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 mb-4">
+                                        <label for="usr">निवास का पता</label>
+                                        <div name="Address" class="input-group" required>
+                                            <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                            <textarea rows="2" cols="20" class="form-control"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                       
+
+                    </div>
+                </div>
+                @*------------------------------------------Third form(MEMBERS AND HEAD WILL BE SHOWN HERE---------------------------------------------------------------------- *@
+
+
+
+
+                <div class="text-danger" align="center">
+                    <br>
+                    <h6>अलग (Separate) करने के लिए सदस्य के सामने ▢ पर ✔ चिन्हित करें। यदि गलत सदस्य चुना गया है तो ▢ पर क्लीक कर के चिन्ह हटा दें।</h6>
+                </div>
+                    <div class="row">
+                        <!-- Original Family + Document Upload Section -->
+                        <div class="col-sm-12 col-md-5 ms-2" style="border: 1px solid black;">
+                            <div class="table-responsive" style="overflow: auto">
+                                <h5 class="mt-2">Select Members </h5>
+
+                                <table id="HeadMembersTable" class="table table-hover table-bordered" cellspacing="0" rules="all" border="1" style="border-collapse:collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"></th>
+                                            <th scope="col">परिवार नं०</th>
+                                            <th scope="col">सदस्य नाम</th>
+                                            <th scope="col">संबंधी</th>
+                                            <th scope="col">संबंध</th>
+                                            <th scope="col">मुखिया</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="membersTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="form-group col-sm-12 mt-3">
+                                <label for="usr"><strong>ग्राम सभा का संकल्प/Resolution (समर्थन दस्तावेज)</strong><span class="required-asterisk">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-list-numeric"></i></span>
+                                    <input type="file" name="BonofideDocumentPath" class="form-control" style="width:20%;">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12 mt-3 mb-4">
+                                <label for="usr">Remarks</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                    <textarea rows="2" cols="20" id="" style="width:80%;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Selected Members for New Parivar Section -->
+                        <div class="col-sm-12 col-md-6 ms-md-5 mb-2" style="border: 1px solid black;">
+                            <h5 class="mt-2">Selected Members for New Parivar</h5>
+
+                            <div id="selectedMembersList" class="mb-3">
+                                <!-- Members will be dynamically added here with radio buttons to choose new head -->
+                            </div>
+
+                            <input type="hidden" id="selectedMemberIds" name="selectedMemberIds" />
+                            <input type="hidden" id="selectedHeadId" name="selectedHeadId" />
+
+                            <input type="submit" value="Save separated parivar data" id="saveButton" class="btn btn-outline-success custom-btn" disabled />
+                            <input type="button" value="Cancel" class="btn btn-sm btn-outline-danger" onclick="location.reload();" />
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+  </form>
+</div>
+
+
+<script>
+            function updateSelectedMembers() {
+        var selectedMembers = [];
+        var container = $('#selectedMembersList');
+        container.empty();
+
+        $('input[name="selectedMembers"]:checked').each(function () {
+            var memberId = $(this).val();
+            var memberName = $(this).data('name') || "N/A";
+
+            selectedMembers.push({
+                id: memberId,
+                name: memberName
+            });
+        });
+
+        if (selectedMembers.length === 0) {
+            $('#saveButton').prop('disabled', true);
+            $('#selectedMemberIds').val('');
+            $('#selectedHeadId').val('');
+            return;
+        }
+
+        $('#saveButton').prop('disabled', false);
+
+        // Set hidden field with selected IDs
+        var selectedIds = selectedMembers.map(m => m.id).join(',');
+        $('#selectedMemberIds').val(selectedIds);
+
+        // Build and append the table
+        var tableHtml = '<table class="table table-bordered"><thead><tr><th>Select Head</th><th>Member Name</th></tr></thead><tbody>';
+        selectedMembers.forEach(m => {
+            tableHtml += `
+                <tr>
+                    <td>
+                        <input type="radio" name="selectedHead" value="${m.id}" />
+                    </td>
+                    <td>${m.name}</td>
+                </tr>`;
+        });
+        tableHtml += '</tbody></table>';
+        container.append(tableHtml);
+    }
+
+    // Radio button event should be bound only once, outside this function
+    $(document).on('change', 'input[name="selectedHead"]', function () {
+        $('#selectedHeadId').val($(this).val());
+    });
+
+
+</script>
+
+
+@* THIRD SCRIPT TO GET THE DETAILS OF THE MEMBERS FROM PARIVAR TABLE AS WELL AS HEAD DETAILS*@
+
+<script>
+    function loadMembers(parivarId) {
+        $.ajax({
+            url: '/Separation/GetMembersDetailsByParivarId',
+            type: 'GET',
+            data: { parivarId: parivarId },
+            success: function (members) {
+                let tableBody = $('#membersTableBody');
+                tableBody.empty(); // clear existing rows
+
+                $.each(members, function (index, member) {
+                    // Check if the member is मुखिया
+                    const isMukhiya = member.isHead && member.isHead.trim() === 'मुखिया';
+
+                    let row = `<tr${isMukhiya ? ' style="background-color: #f8f9fa;"' : ''}>
+                        <td><input type="checkbox" class="member-checkbox"
+                                   ${isMukhiya ? 'disabled' : ''}
+                                   data-member-id="${member.memberId}"
+                                   data-hindi-name="${member.hindiName}"
+                                   data-related-person="${member.relatedPersonName}"
+                                   data-relation-type="${member.relationType}"
+                                   data-is-head="${member.isHead}" /></td>
+                        <td>${member.parivarId}</td>
+                        <td>${member.hindiName}</td>
+                        <td>${member.relatedPersonName}</td>
+                        <td>${member.relationType}</td>
+                        <td>${member.isHead}</td>
+                    </tr>`;
+                    tableBody.append(row);
+                });
+
+                $('.member-checkbox').on('change', updateSelectedMembers);
+
+                clearSelection(); // optional
+            },
+            error: function () {
+                alert("Error loading member data.");
+            }
+        });
+    }
+</script>
+
+
+
+
+
+
+@* SECOND script to connect both slect dropdown in edit parivar and parivar seperation form *@
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const savedParivarId = localStorage.getItem("selectedParivarId");
+        const dropdown = document.getElementById("parivarDropdown");
+
+        if (savedParivarId && dropdown) {
+            dropdown.value = savedParivarId;
+            dropdown.dispatchEvent(new Event('change')); // trigger change
+        }
+    });
+
+    function onParivarSelect(dropdown) {
+        const parivarId = dropdown.value;
+        localStorage.setItem("selectedParivarId", parivarId);
+
+        if (!parivarId) return;
+
+        fetch('/Separation/GetMembersByParivarId?parivarId=' + parivarId)
+            .then(response => response.json())
+            .then(data => {
+                const memberDropdown = document.getElementById("memberDropdown");
+                memberDropdown.innerHTML = '<option value="">व्यक्ति चुनें</option>';
+
+                data.forEach(member => {
+                    const option = document.createElement("option");
+                    option.value = member.memberId;
+                    option.text = member.englishName;
+                    memberDropdown.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Fetch error:', error));
+    }
+</script>
+
+
+@*TO GET THE DETAILS OF THE PARIVAR IN FIRST FORM*@
+
+<script>
+      function onParivarSelect(selectElement) {
+        const selectedParivarId = selectElement.value;
+
+        loadParivarDetails(selectedParivarId);
+    }
+
+
+    function loadParivarDetails(parivarId) {
+        if (!parivarId) return;
+
+
+
+        fetch(`/Separation/GetParivarDetails?parivarId=${parivarId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (!data) return;
+
+                document.getElementById("Village").value = data.village;
+                document.getElementById("EconomicsSatus").value = data.economicsStatus;
+                document.getElementById("BPLNo").value = data.bplNumber;
+                document.getElementById("HouseNumber").value = data.houseNumber;
+                document.getElementById("Caste").value = data.category || "0";
+                document.getElementById("RegistrationBasis").value = data.registrationBasis || "Select";
+                document.getElementById("RationCard").value = data.rationCardNumber || "";
+                document.getElementById("Address").value = data.address || "";
+            })
+            .catch(err => console.error("Error loading parivar details:", err));
+    }
+
+</script>
+
+@*---------------------------Script for fourh form -----------------*@
+
+
+<script>
+                 function updateSelectedMembers() {
+        let selectedMembers = [];
+
+        $('.member-checkbox:checked').each(function () {
+            selectedMembers.push({
+                id: $(this).data('member-id'),
+                hindiName: $(this).data('hindi-name'),
+                relatedPerson: $(this).data('related-person'),
+                relationType: $(this).data('relation-type'),
+                isHead: $(this).data('is-head')
+            });
+        });
+
+        // Update hidden field with comma-separated IDs
+        let selectedIds = selectedMembers.map(m => m.id);
+        $('#selectedMemberIds').val(selectedIds.join(','));
+
+        // Render selected members in the right panel with all columns
+        let container = $('#selectedMembersList');
+        if (selectedMembers.length === 0) {
+            container.html('<p class="text-muted">कोई सदस्य चयनित नहीं है।</p>');
+            $('#saveButton').prop('disabled', true);
+            return;
+        }
+
+        let html = `<table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>रिकॉर्ड नंबर</th>
+                                <th>सदस्य नाम</th>
+                                <th>संबंधी</th>
+                                <th>संबंध</th>
+                                <th>मुखिया</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+        selectedMembers.forEach((m, index) => {
+            html += `<tr>
+                        <td>${index + 1}</td>
+                        <td>${m.hindiName}</td>
+                        <td>${m.relatedPerson}</td>
+                        <td>${m.relationType}</td>
+                        <td>
+                    <input type="radio" name="selectedHead" value="${m.id}" ${m.isHead ? 'checked' : ''}>
+                </td>
+                    </tr>`;
+        });
+        html += `</tbody></table>`;
+
+        container.html(html);
+        $('#saveButton').prop('disabled', false);
+    }
+
+    // Clear selection function
+    function clearSelection() {
+        // Uncheck all checkboxes
+        $('.member-checkbox').prop('checked', false);
+        // Clear right panel
+        $('#selectedMembersList').html('<p class="text-muted">कोई सदस्य चयनित नहीं है।</p>');
+        // Clear hidden input
+        $('#selectedMemberIds').val('');
+        // Disable save button
+        $('#saveButton').prop('disabled', true);
+    }
+
+    // Cancel button click event
+    $('input[type="button"][value="Cancel"]').on('click', function () {
+        clearSelection();
+    });
+
+    // Load members when parivar dropdown changes
+    $('#parivarDropdown').on('change', function () {
+        let selectedParivarId = $(this).val();
+        if (selectedParivarId) {
+            loadMembers(selectedParivarId);
+        }
+    });
+</script>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var successMessage = @Html.Raw(Json.Serialize(TempData["SuccessMessage"]));
+            if (successMessage) {
+                Swal.fire({
+                    title: 'सफलता!',
+                    text: successMessage,
+                    icon: 'success',
+                    confirmButtonText: 'ठीक है'
+                });
+            }
+        });
+    </script>
+}

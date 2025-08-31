@@ -7,14 +7,14 @@
     }
 
     .content {
-        border: 1px solid black;
+      
         background-color: red;
         right: 10px;
         left: -40px;
         position: absolute;
-        top: 70px;
+        top: 60px;
         margin-left: 300px; /* Adjust this value to set the width of the sidebar */
-        padding: 20px;
+        
         background-color: white;
         transition: margin-left 0.3s ease-in-out;
         max-width: 100%;
@@ -24,21 +24,22 @@
             margin-left: 50px;
         }
 
+    .content-wrapper {
+        margin-top: 60px;
+    }
     .centered {
         text-align: center;
     }
 
     .card {
-        border-radius: 40px;
-        color: darkblue;
-        padding: 15px;
+       
+        
+       
         background-color: white;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
     }
 
-    .content-wrapper {
-        margin-top: 60px;
-    }
+    
 
     #newFamilyFor {
         display: none;
@@ -65,12 +66,18 @@
         padding-top: 10px;
     }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
 <div class="content" id="content">
-    <div class="mt-4">
-        <div class="cards">
+    <div class="card mt-4">
+       
+        <div class="card-header">
             <i class="fas fa-folder"></i> <strong>नया परिवार जोड़ें</strong>
             <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
         </div>
+
+
         <div class="card-body">
             <div class="form-check">
                 <label>
@@ -83,7 +90,8 @@
                 </label>
             </div>
             <div id="newFamilyForm" class="mt-3" style="display:none;">
-                <form asp-controller="Register" asp-action="AddParivar" method="post">
+                <form asp-controller="Register" asp-action="AddParivar" method="post" enctype="multipart/form-data" id="addParivarForm">
+
                     <div class="row">
                         <div class="col-md-3 mb-4">
                             <label class="form-label">गाँव <span style="color: red;">*</span></label>
@@ -122,26 +130,26 @@
                         </div>
 
                         <!-- Hidden BPL Fields (Appears only if BPL is selected) -->
-                        <div id="bplFields" class="row" style="display: none;">
+                        <!-- Hidden BPL Fields (Appears only if BPL is selected) -->
+                        <div id="bplFields" class="col-md-3 mb-4" style="display: none;">
                             <!-- BPL Number -->
-                            <div class="col-md-3 mb-4">
-                                <label class="form-label">BPL संख्या *</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
-                                    <input type="text" class="form-control" asp-for="BPLNumber" placeholder="BPL संख्या दर्ज करें">
-                                </div>
-                                <span class="text-danger" asp-validation-for="BPLNumber"></span>
-                            </div>
 
-                            <!-- BPL Sameeksha Year -->
-                            <div class="col-md-3 mb-4">
-                                <label class="form-label">बीपीएल समीक्षा वर्ष *</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                                    <input type="date" class="form-control" asp-for="BPLSameekshaYear" />
-                                </div>
-                                <span class="text-danger" asp-validation-for="BPLSameekshaYear"></span>
+                            <label class="form-label">BPL संख्या *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                <input type="text" class="form-control" asp-for="BPLNumber" placeholder="BPL संख्या दर्ज करें">
                             </div>
+                            <span class="text-danger" asp-validation-for="BPLNumber"></span>
+                        </div>
+
+                        <!-- BPL Sameeksha Year -->
+                        <div id="bplFieldsYear" class="col-md-3 mb-4" style="display: none;">
+                            <label class="form-label">बीपीएल समीक्षा वर्ष *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                <input type="date" class="form-control" asp-for="BPLSameekshaYear" />
+                            </div>
+                            <span class="text-danger" asp-validation-for="BPLSameekshaYear"></span>
                         </div>
 
                         <div class="col-md-3 mb-4">
@@ -174,7 +182,7 @@
                             <label class="form-label">राशन कार्ड न.</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-file-alt"></i></span>
-                                <input type="text" class="form-control" asp-for="RationCardNumber"
+                                <input type="text" class="form-control"  asp-for="RationCardNumber"
                                        pattern="[A-Za-z0-9]+"
                                        oninput="this.value = this.value.toUpperCase()"
                                        title="Only letters and numbers allowed"
@@ -184,7 +192,7 @@
                         </div>
 
                         <div class="col-md-3 mb-4">
-                            <label class="form-label">Family Mobile Number <span style="color: red;">*</span></label>
+                            <label class="form-label">परिवार मोबाइल नंबर <span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="fas fa-phone"></i>
@@ -206,15 +214,19 @@
                             </div>
                         </div>
 
+
                         <div class="col-md-3 mb-4">
                             <label class="form-label">दस्तावेज़ (Declaration & Report) <span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-file-pdf"></i></span>
-                                <input type="file" class="form-control" name="DocumentPath" id="DocumentPath"
+                                <input type="file" class="form-control" id="DocumentPath" name="DocumentPath"
                                        accept=".pdf" required onchange="validateFile(this, 'fileError1')" />
                             </div>
+                            <input type="hidden" id="UploadedFilePath" name="UploadedFilePath" />
                             <small id="fileError1" class="text-danger" style="display: none;"></small>
                         </div>
+
+                        
 
                        
 
@@ -240,18 +252,38 @@
                             <label class="form-label">अंग्रेजी में नाम <span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input type="text" class="form-control" name="HeadNameEnglish" asp-for="HeadNameEnglish" />
+                                <input type="text" class="form-control" name="HeadNameEnglish" asp-for="HeadNameEnglish" id="HeadNameEnglish" onblur="translateToHindi()" />
                             </div>
                             <span asp-validation-for="HeadNameEnglish" class="text-danger"></span>
                         </div>
+
                         <div class="col-md-3 mb-4">
                             <label class="form-label">हिंदी में नाम <span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input type="text" class="form-control" name="HeadNameHindi" asp-for="HeadNameHindi" />
+                                <input type="text" class="form-control" name="HeadNameHindi" asp-for="HeadNameHindi" id="HeadNameHindi" />
                             </div>
                             <span asp-validation-for="HeadNameHindi" class="text-danger"></span>
                         </div>
+
+                        <script>
+                            function translateToHindi() {
+                                const text = document.getElementById("HeadNameEnglish").value.trim();
+                                if (!text) return;
+
+                                fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(text)}&itc=hi-t-i0-und&num=1`)
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data[0] === "SUCCESS" && data[1][0][1].length > 0) {
+                                            document.getElementById("HeadNameHindi").value = data[1][0][1][0];
+                                        }
+                                    })
+                                    .catch(err => {
+                                        console.error("Hindi transliteration failed:", err);
+                                    });
+                            }
+                        </script>
+
                         <div class="col-md-3 mb-4">
                             <label class="form-label">माता/पिता/पति का नाम <span style="color: red;">*</span></label>
                             <div class="input-group">
@@ -269,7 +301,7 @@
                             <label class="form-label">सम्बधी के साथ संबध <span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <select class="form-select" name="Relation">
+                                <select class="form-select" name="Relation" required>
                                     <option selected="selected" disabled>-- चयन करें --</option>
                                     @if (ViewBag.Relations != null)
                                     {
@@ -295,7 +327,7 @@
                             <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                         </div>
                         <div class="col-md-3 mb-4">
-                            <label class="form-label">मोबाइल न.</label>
+                            <label class="form-label">मोबाइल न.<span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="fas fa-phone"></i>
@@ -322,7 +354,7 @@
                         <div class="col-md-3 mb-4">
                             <label class="form-label">दर्ज करने का आधार <span style="color: red;">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user-ckeck"></i></span>
+                                <span class="input-group-text"><i class="fas fa-user-check"></i></span>
                                 <select class="form-select" name="RegistrationBasis">
                                     <option selected="selected" value="">-- Select --</option>
                                     <option value="जन्म">जन्म</option>
@@ -332,7 +364,7 @@
                         </div>
 
                         <div class="col-md-3 mb-4">
-                            <label class="form-label">रेफ न</label>
+                            <label class="form-label">रेफ न.</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-clipboard"></i></span>
                                 <input type="text" class="form-control" name="RefrenceNumber" />
@@ -353,7 +385,7 @@
                             <label class="form-label">आजीविका का साधन<span style="color: red;">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
-                                <select class="form-select" name="Occupation">
+                                <select class="form-select" name="Occupation" required>
                                     <option selected="selected" disabled>-- चयन करें --</option>
                                     @if (ViewBag.Occupations != null)
                                     {
@@ -443,16 +475,20 @@
 
 
                             function toggleBPLFields() {
-                            var categoryDropdown = document.getElementById("categoryDropdown");
-                            var bplFields = document.getElementById("bplFields");
+                            const categoryDropdown = document.getElementById("categoryDropdown");
+                            const bplNumberField = document.getElementById("bplFields");
+                            const bplYearField = document.getElementById("bplFieldsYear");
+
 
                             if (categoryDropdown.value === "BPL") {
-                                bplFields.style.display = "flex";
+                                 bplNumberField.style.display = "block";
+                                 bplYearField.style.display = "block";
                                 // Enable BPL fields for submission
                                 document.querySelector("[name='BPLNumber']").required = true;
                                 document.querySelector("[name='BPLSameekshaYear']").required = true;
                             } else {
-                                bplFields.style.display = "none";
+                                 bplNumberField.style.display = "none";
+                                bplYearField.style.display = "none";
                                 // Clear and disable BPL fields before submission
                                 document.querySelector("[name='BPLNumber']").value = "";
                                 document.querySelector("[name='BPLSameekshaYear']").value = "";
@@ -474,7 +510,7 @@
 
                     </script>
 
-                    <button type="submit" class="btn btn-primary mt-2">Register</button>
+                    <button type="submit" class="btn btn-outline-success mt-2">Register</button>
                 </form>
             </div>
         </div>
@@ -529,3 +565,48 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }
+
+
+<script>
+       document.getElementById("addParivarForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const formData = new FormData(this);
+
+        fetch("/Register/AddParivar", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'सफलता!',
+                    text: 'परिवार और मुखिया सफलतापूर्वक जोड़े गए!',
+                    confirmButtonText: 'ठीक है'
+                }).then(() => {
+                    this.reset(); // Optional
+                    location.reload();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'त्रुटि!',
+                    text: data.message || 'कुछ गलत हुआ।',
+                    confirmButtonText: 'ठीक है'
+                });
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            Swal.fire({
+                icon: 'error',
+                title: 'सर्वर त्रुटि!',
+                text: 'प्रस्तुत करते समय कुछ गलत हो गया।',
+                confirmButtonText: 'ठीक है'
+            });
+        });
+    });
+
+</script>

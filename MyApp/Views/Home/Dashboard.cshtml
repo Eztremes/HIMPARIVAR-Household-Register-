@@ -1,186 +1,382 @@
-﻿
-    <style>
-       
+﻿<style>
 
-        /* Main Content Section */
-        .content {
-            border: 0.5px solid black;
-            border-radius: 10px;  
-            margin-left: 200px; /* Offset for sidebar */
-            margin-top: 70px; /* Avoid overlap with fixed navbar */
-            padding: 20px;
-        background-color: whitesmoke;
-            margin-right: -50px;
-            transition: margin-left 0.3s;
-            
-           
+
+    /* Main Content Section */
+    .content {
+        border: 1px solid black;
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 70px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+
+        .content.expanded {
+            margin-left: 50px;
         }
 
-          .content.expanded {
-                margin-left: 0;
-            }
 
-        
 
-        /* Dashboard Title Centering */
-        .centered {
-            text-align: center;
+    /* Dashboard Title Centering */
+    .centered {
+        text-align: center;
+    }
+
+    .green-text {
+        color: green;
+    }
+
+
+    /* Card Styles */
+    .card {
+        border-radius: 30px;
+        color: darkblue;
+        border: 0.5px solid darkblue;
+    }
+
+
+
+    /* White Button Styles with Black Border */
+    .btn-white {
+        background-color: white;
+        color: black;
+        border: 0.5px solid black; /* Black border */
+    }
+
+        .btn-white:hover {
+            background-color: green; /* Green on hover */
+            color: white; /* Text color change to white on hover */
         }
 
-        .green-text {
-            color: green;
+    .family-container {
+        border: 1px solid black;
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 420px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+        .family-container.expanded {
+            margin-left: 50px;
         }
 
-       
-        /* Card Styles */
-        .card {
-            border-radius: 30px;
-            color: darkblue;
-            border: 0.5px solid darkblue;
-        }
+    .card-header {
+        border: 0.5px solid black;
+        background-color: white;
+        padding: 10px;
+    }
 
-       
+</style>
 
-        /* White Button Styles with Black Border */
-        .btn-white {
-            background-color: white;
-            color: black;
-            border: 0.5px solid black; /* Black border */
-        }
+<!-- Main Content -->
+<div class="content" id="content">
 
-            .btn-white:hover {
-                background-color: green; /* Green on hover */
-                color: white; /* Text color change to white on hover */
-            }
+    <!-- Dashboard Title Section -->
+    <div class="centered">
+        <h2 class="green-text">
+            <i class="fa-solid fa-tachometer" style="font-size: 40px; margin-left: 2px;"></i>
+            Panchayat Secretary Dashboard
+        </h2>
+        <h7>Monitor Panchayat Data and various services for Panchayat Secretaries at a glance</h7>
+    </div>
 
-        .family-container {
-            margin-left: 200px; /* Offset for sidebar */
-            margin-top: 10px; /* Avoid overlap with fixed navbar */
-            padding: 20px;
-        background-color: whitesmoke;
-            margin-right: -50px;
-            transition: margin-left 0.3s;
-            border: 1px solid black;
-            border-radius:10px;
-        }
-
-            .family-container.expanded {
-                margin-left: 0;
-            }
-
-            .card-header{
-                border: 0.5px solid black;
-                background-color:white;
-                padding:10px;
-               
-                
-            }
-
-    </style>
-   
-            <!-- Main Content -->
-            <div class="content" id="content">
-                <!-- Dashboard Title Section -->
-                <div class="centered">
-                    <h2 class="green-text">Panchayat Secretary Dashboard</h2>
-                    <h7>Monitor Panchayat Data and various services for Panchayat Secretaries at a glance</h7>
+    <!-- Cards Row -->
+    <div class="row mt-4">
+        <div class="col-md-3 d-flex">
+            <div class="card text-center w-100 h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="bi bi-person-plus fs-1"></i>
+                        <i class="fa-solid fa-user-lock" style="font-size: 40px;"></i>
+                        <h5 class="card-title mt-2">eKYC of Members</h5>
+                    </div>
+                    <a href="#" class="btn btn-white mt-auto">eKYC</a>
                 </div>
+            </div>
+        </div>
+        <div class="col-md-3 d-flex">
+            <div class="card text-center w-100 h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fa-solid fa-calendar-days" style="font-size: 40px;"></i>
+                        <h5 class="card-title mt-2">Date of Birth Correction</h5>
+                    </div>
+                    <a href="#" class="btn btn-white mt-auto">Correct DOB</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 d-flex">
+            <div class="card text-center w-100 h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fa-solid fa-user-lock" style="font-size: 40px;"></i>
+                        <h5 class="card-title mt-2">Update Ration Card</h5>
+                    </div>
+                    <a href="#" class="btn btn-white mt-auto">Update Ration</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 d-flex">
+            <div class="card text-center w-100 h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <i class="fa-solid fa-file-lines" style="font-size: 40px;"></i>
+                        <h5 class="card-title mt-2">Ration Card (eKYC)</h5>
+                    </div>
+                    <a href="#" class="btn btn-white mt-auto">Ration/eKYC</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <!-- Cards Row -->
-                <div class="row mt-4">
-                    <div class="col-md-3">
-                        <div class="card text-center">
-                            <div class="card-body">
-                                <i class="bi bi-person-plus fs-1"></i>
-                    <i class="fa-solid fa-user-lock" style="font-size: 40px";></i>
-                                <h5 class="card-title">eKYC of Members</h5>
-                                <a href="#" class="btn btn-white">eKYC</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card text-center">
-                            <div class="card-body">
-                    <i class="fa-solid fa-calendar-days " style="font-size: 40px" ;></i>
-                                <h5 class="card-title">Date of Birth Correction</h5>
-                                <a href="#" class="btn btn-white">Correct DOB</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card text-center">
-                            <div class="card-body">
-                    <i class="fa-solid fa-user-lock" style="font-size: 40px" ;></i>
-                                <h5 class="card-title">Update Ration Card</h5>
-                                <a href="#" class="btn btn-white">Update Ration</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="card text-center">
-                            <div class="card-body">
-                    <i class="fa-solid fa-file-lines" style="font-size: 40px" ;></i>
-                                <h5 class="card-title">Ration Card (eKYC)</h5>
-                                <a href="#" class="btn btn-white">Ration/eKYC</a>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-            </div> 
-      
-    
-       <!--SECOND CONTENT -->
+</div>
 
-    <div class="family-container" id="family">
-              <div class="card-header ">
-                    <a href="#families" class="nav-link dropdown-toggle" data-bs-toggle="collapse">
-                         <i class="fa-solid fa-id-card" style="font-size: 20px; margin-right: 8px;" ;></i>
-                         <strong>Family Data </strong>
-                         <i class="arrow-icon bi bi-chevron-down"></i>
-        
-                     </a>
-              </div>
-        
-      <div class="collapse-show" id="families">
+<!--SECOND CONTENT -->
+
+<div class="family-container" id="family">
+    <div class="card-header ">
+        <a href="#families" class="nav-link dropdown-toggle" data-bs-toggle="collapse">
+            <i class="fa-solid fa-id-card" style="font-size: 20px; margin-right: 8px;" ;></i>
+            <strong>Family Data </strong>
+            <i class="arrow-icon bi bi-chevron-down"></i>
+
+        </a>
+    </div>
+
+    <div class="collapse-show" id="families">
 
 
-        
+
         <div class="row mt-4">
-            <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                    <h5 class="card-title"> <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;" ;></i>Total Famlies</h5>
-                        <a href="#" class="btn btn-white">51</a>
+            <div class="col-md-3 d-flex">
+                <div class="card text-center w-100 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">
+                                <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;"></i>
+                                Total Families
+                            </h5>
+                        </div>
+                        <a class="btn btn-white mt-auto" asp-controller="Register" asp-action="EditParivar">
+                            <span id="totalParivar">Loading...</span>
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                    <h5 class="card-title"> <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members</h5>
-                        <a href="#" class="btn btn-white">66</a>
+            <div class="col-md-3 d-flex">
+                <div class="card text-center w-100 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">
+                                <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;"></i>
+                                Total Members
+                            </h5>
+                        </div>
+                        <a class="btn btn-white mt-auto" asp-controller="Register" asp-action="EditParivar">
+                            <span id="totalMember">Loading...</span>
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                    <h5 class="card-title"> <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members With Aadhar</h5>
-                        <a href="#" class="btn btn-white">10</a>
+            <div class="col-md-3 d-flex">
+                <div class="card text-center w-100 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">
+                                <i class="fa-solid fa-check-circle" style="font-size: 20px; margin-right: 4px;"></i>
+                                Total Members With Aadhaar
+                            </h5>
+                        </div>
+                        <a href="#" class="btn btn-white mt-auto">
+                            <span id="totalMemberAadhaar">0</span>
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card text-center">
-                    <div class="card-body">
-                    <h5 class="card-title"> <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;" ;></i>Total Members with Aadhar eKYC Verified</h5>
-                        <a href="#" class="btn btn-white">7</a>
+            <div class="col-md-3 d-flex">
+                <div class="card text-center w-100 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title">
+                                <i class="fa-solid fa-users" style="font-size: 20px; margin-right: 4px;"></i>
+                                Total Members with Aadhaar eKYC Verified
+                            </h5>
+                        </div>
+                        <a href="#" class="btn btn-white mt-auto">0</a>
                     </div>
                 </div>
             </div>
         </div>
 
-      </div>
+
+
+        <div class="card-header mt-4" style="background-color:darkkhaki; color: white;">
+            <h5 class="m-0">Gender wise families distribution in Panchayat <i class="fas fa-address-book"></i></h5>
+        </div>
+
+        @* Counting of males and females coming from database*@
+
+        <div class="row mt-4">
+            <!-- Table Column -->
+            <div class="col-md-6">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Gender</th>
+                            <th class="text-center">Number of Members</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center">Male</td>
+                            <td class="text-center"><span style="font-weight:bold;color: red;" id="totalMales">0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">Female</td>
+                            <td class="text-center"><span style="font-weight:bold;color: red;" id="totalFemales">0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">Other</td>
+                            <td class="text-center"><span style="font-weight:bold;color: red;" id="totalOthers">0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">Total Members</td>
+                            <td class="text-center"><span style="font-weight:bold;color: red;" id="totalMembers">0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Chart Column -->
+            <div class="col-md-6 d-flex align-items-center justify-content-center">
+                <canvas id="genderChart" style="max-width: 100%; max-height: 300px;"></canvas>
+            </div>
+        </div>
+
+
+
+
 
     </div>
-   
+
+
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/Register/GetTotalParivar')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("totalParivar").innerText = data;
+            });
+    });
+</script>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/AddMembers/GetTotalMember')  // <-- This must match your controller's route
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("totalMember").innerText = data;
+            });
+    });
+
+
+</script>
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/AddMembers/GetGenderStats')
+            .then(response => response.json())
+            .then(data => {
+                const male = data.maleCount;
+                const female = data.femaleCount;
+                const other = data.otherCount;
+                const total = data.total;
+
+                // ✅ Update table values
+                document.getElementById('totalMales').innerText = male;
+                document.getElementById('totalFemales').innerText = female;
+                document.getElementById('totalOthers').innerText = other;
+                document.getElementById('totalMembers').innerText = total;
+
+                // ✅ Draw the percentage bar chart
+                const getPercent = (count) => total > 0 ? ((count / total) * 100).toFixed(1) : 0;
+
+                const ctx = document.getElementById('genderChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['स्त्री', 'पुरुष', 'अन्य'],
+                        datasets: [{
+                            label: 'लिंग प्रतिशत (%)',
+                            data: [getPercent(female), getPercent(male), getPercent(other)],
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                title: {
+                                    display: true,
+                                    text: 'प्रतिशत (%)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return context.parsed.y + '%';
+                                    }
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'सदस्यों का लिंग वितरण (प्रतिशत में)'
+                            }
+                        }
+                    }
+                });
+            })
+            .catch(error => console.error('Error fetching gender stats:', error));
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/AddMembers/GetTotalMemberAadhaar')  // <-- This must match your controller's route
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("totalMemberAadhaar").innerText = data;
+            });
+    });
+
+
+</script>

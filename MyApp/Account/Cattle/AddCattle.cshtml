@@ -1,0 +1,254 @@
+﻿@model MyApp.Models.Cattle
+
+@{
+    ViewData["Title"] = "Add Family Member";
+}
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    .content {
+
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 60px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+   
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+        .content.expanded {
+            margin-left: 50px;
+        }
+
+    .content-wrapper {
+        margin-top: 60px;
+    }
+
+    .centered {
+        text-align: center;
+    }
+
+    .cards {
+        padding: 10px;
+ 
+        background-color: whitesmoke;
+      
+    }
+   
+
+
+    .card {
+      
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
+    }
+
+    .row {
+        padding-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+</style>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+
+<div class="content" id="content">
+    <div class="card mt-4">
+        <div class="register-header-bar">
+            <div class="cards">
+                <i class="fas fa-folder-open"></i><strong>ग्राम पंचायत में पशुओं के पंजीकरण और अभिलेख का अनुरक्षरण    <span style="color:red" id="parivarDisplay"></span></strong>
+                <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
+            </div>
+
+        </div>
+       
+
+        <div class="card-body">
+
+        @* Validation Summary *@
+             <div asp-validation-summary="All" class="text-danger"></div>
+        
+            <form asp-controller="Cattle" asp-action="AddCattle" method="post" enctype="multipart/form-data">
+                <div class="row">
+                       <div class="col-md-3 mb-4">
+                        
+
+                        <!-- Dropdown -->
+                        
+                            <div>
+                                <label>परिवार संख्या <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-list"></i></span>
+                                    <select id="parivarDropdown" asp-for="ParivarId" class="form-control" asp-items="ViewBag.ParivarList">
+                                        <option value="">-- परिवार संख्या चुनें --</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="ParivarId" class="text-danger"></span>
+                            </div>
+                        
+
+                       </div>
+
+                    <div class="col-md-3 mb-4">
+                                <label>पशु चुने <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                    <select asp-for="AnimalTypeId" class="form-control">
+                                        <option value="">-- Select --</option>
+                                        <option value="बकरियाँ">बकरियाँ</option>
+                                        <option value="मेमने">मेमने</option>
+                                        <option value="भेड़">भेड़</option>
+                                        <option value="मेढ़े">मेढ़े</option>
+                                        <option value="भैंस">भैंस</option>
+                                        <option value="गाय">गाय</option>
+                                        <option value="बैल">बैल</option>
+                                        <option value="घोड़े">घोड़े</option>
+                                        <option value="घोड़ी">घोड़ी</option>
+                                        <option value="गेल्डिंग">गेल्डिंग</option>
+                                        <option value="टट्टू">टट्टू</option>
+                                        <option value="खच्चर">खच्चर</option>
+                                        <option value="फ़िली">फ़िली</option>
+                                        <option value="हाथी">हाथी</option>
+                                        <option value="ऊँट">ऊँट</option>
+                                        <option value="बछेड़े">बछेड़े</option>
+                                        <option value="गधे">गधे</option>
+                                        <option value="सूअर">सूअर</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="AnimalTypeId" class="text-danger"></span>
+                    </div>
+
+                             <div class="col-md-3 mb-4">
+                                <label>पशु की नसल <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                     <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                    <input asp-for="Naam" class="form-control" />
+                                </div>
+                                <span asp-validation-for="Naam" class="text-danger"></span>
+                            </div>
+
+                             <div class="col-md-3 mb-4">     
+                                <label>लिंग <span style="color: red;">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <select asp-for="Gender" class="form-control">
+                                        <option value="">-- Select --</option>
+                                        <option value="नर">नर</option>
+                                        <option value="मादा">मादा</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+
+                             <div class="col-md-3 mb-4">
+                                <label>आयु (साल में) <span style="color: red;">*</span></label>
+                                 <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-list"></i></span>
+                                    <input asp-for="Age" type="number" class="form-control" />
+                                </div>
+                                <span asp-validation-for="Age" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-4">
+                                <label>रंग <span style="color: red;">*</span></label>
+                                 <div class="input-group">
+                                         <span class="input-group-text"><i class="fas fa-list"></i></span>
+                                    <select asp-for="Color" class="form-control">
+                                        <option value="">-- Select --</option>
+                                        <option value="काला">काला</option>
+                                        <option value="लाल">लाल</option>
+                                        <option value="सफ़ेद">सफ़ेद</option>
+                                        <option value="ग्रे">ग्रे</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Color" class="text-danger"></span>
+                            </div>
+
+                             <div class="col-md-3 mb-4">
+                                <label>पहचान निशान <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                    <select asp-for="IdentificationMark" class="form-control">
+                                        <option value="">-- Select --</option>
+                                        <option value="कान">कान</option>
+                                        <option value="गर्दन">गर्दन</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="IdentificationMark" class="text-danger"></span>
+                            </div>
+
+                             <div class="col-md-3 mb-4">
+                                <label>पंजीकरण नंबर <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input asp-for="RegistrationNumber" class="form-control" />
+                                </div>
+                                <span asp-validation-for="RegistrationNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-4">
+                                <label>परिवार का मोबाइल न. <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-check"></i></span>
+                                    <input asp-for="MobileNumber" class="form-control" />
+                                </div>
+                                <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                            </div>
+                
+                            <div class="col-md-3 mb-4">
+                                <label>घर का पता <span style="color: red;">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                    <input asp-for="Address" class="form-control" />
+                                </div>
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+
+                           <div class="col-md-3 mb-4">
+
+                                <label>टिपण्णी (पशु के लिए क्रय विक्रय, मृत्यु या अन्य जानकारी) <span style="color: red;">*</span></label>
+                             <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-check"></i></span>
+                                <textarea asp-for="Remarks" class="form-control" placeholder="Remarks if any..."></textarea>
+                                
+                             </div>
+                            </div>
+
+
+               </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-outline-success">पशु दर्ज करे</button>
+                    <a asp-controller="Home" asp-action="Dashboard" class="btn btn-outline-danger">Back to Home</a>
+                        </div>
+                
+               
+            </form>
+        </div>
+        
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const dropdown = document.getElementById("parivarDropdown");
+        const parivarDisplay = document.getElementById("parivarDisplay");
+
+        dropdown.addEventListener("change", function () {
+            const selectedId = dropdown.value;
+            parivarDisplay.textContent = "परिवार संख्या: " + (selectedId ? selectedId : "--");
+        });
+    });
+</script>

@@ -1,0 +1,566 @@
+﻿@model MyApp.Models.RegisterTable
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+      
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 60px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+        .content.expanded {
+            margin-left: 50px;
+        }
+
+    .content-wrapper {
+        margin-top: 60px;
+    }
+    .centered {
+        text-align: center;
+    }
+
+    .card {
+       
+        
+       
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
+    }
+
+    
+
+    #newFamilyFor {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .cards {
+        padding: 10px;
+        border: 0.5px solid darkblue;
+        background-color: white;
+        border-radius: 10px;
+    }
+
+    .row {
+        padding-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    /* Additional Styling for BPL Fields */
+    .bplFields {
+        margin-top: -11px;
+        padding-top: 10px;
+    }
+</style>
+https://inputtools.google.com/request?text=YOUR_TEXT&itc=hi-t-i0-und&num=1
+
+<div class="content" id="content">
+    <div class="card mt-4">
+       
+        <div class="card-header">
+            <i class="fas fa-folder"></i> <strong>नया परिवार जोड़ें</strong>
+            <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
+        </div>
+
+
+        <div class="card-body">
+            <div class="form-check">
+                <label>
+                    <input type="radio" name="familyType" value="new" onclick="toggleForm('new')" />
+                    नया परिवार
+                </label>
+                <label class="ms-3">
+                    <input type="radio" name="familyType" value="transferred" onclick="toggleForm('transferred')" />
+                    किसी और पंचायत/गाँव से स्थानांतरित होकर आये हैं
+                </label>
+            </div>
+            <div id="newFamilyForm" class="mt-3" style="display:none;">
+                <form asp-controller="Register" asp-action="AddParivar" method="post" enctype="multipart/form-data">
+
+                    <div class="row">
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">गाँव <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" name="Village" asp-for="Village" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="Village1">Village1</option>
+                                    <option value="Village2">Village2</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="Village"></span>
+                        </div>
+
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">मकान न. <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-house"></i></span>
+                                <input type="text" class="form-control" asp-for="HouseNumber"  />
+                            </div>
+                            <span class="text-danger" asp-validation-for="HouseNumber"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">परिवार की आर्थिक स्थिति <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                                <select class="form-select" id="categoryDropdown" asp-for="EconomicsStatus" onchange="toggleBPLFields()" required>
+                                    <option value="">--Select--</option>
+                                    <option value="APL">APL</option>
+                                    <option value="BPL">BPL</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="EconomicsStatus"></span>
+                        </div>
+
+                        <!-- Hidden BPL Fields (Appears only if BPL is selected) -->
+                        <!-- Hidden BPL Fields (Appears only if BPL is selected) -->
+                        <div id="bplFields" class="col-md-3 mb-4" style="display: none;">
+                            <!-- BPL Number -->
+
+                            <label class="form-label">BPL संख्या *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                <input type="text" class="form-control" asp-for="BPLNumber" placeholder="BPL संख्या दर्ज करें">
+                            </div>
+                            <span class="text-danger" asp-validation-for="BPLNumber"></span>
+                        </div>
+
+                        <!-- BPL Sameeksha Year -->
+                        <div id="bplFieldsYear" class="col-md-3 mb-4" style="display: none;">
+                            <label class="form-label">बीपीएल समीक्षा वर्ष *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                <input type="date" class="form-control" asp-for="BPLSameekshaYear" />
+                            </div>
+                            <span class="text-danger" asp-validation-for="BPLSameekshaYear"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">वर्ग<span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-list"></i></span>
+                                <select class="form-select" id="Category" asp-for="Category">
+                                    <option selected="selected" value="">-- Select --</option>
+                                    <option value="अन्य पिछड़ा वर्ग">अन्य पिछड़ा वर्ग</option>
+                                    <option value="अनुसूचित जन जाति">अनुसूचित जन जाति</option>
+                                    <option value="अनुसूचित जाति">अनुसूचित जाति</option>
+                                    <option value="अल्पसंख्यक">अल्पसंख्यक</option>
+                                    <option value="सामान्य">सामान्य</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="Category"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">उपवर्ग</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-th"></i></span>
+                                <input type="text" class="form-control" id="subCategory" asp-for="SubCategory">
+                                    
+                            </div>
+                            <span class="text-danger" asp-validation-for="SubCategory"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">राशन कार्ड न.</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-file-alt"></i></span>
+                                <input type="text" class="form-control"  asp-for="RationCardNumber"
+                                       pattern="[A-Za-z0-9]+"
+                                       oninput="this.value = this.value.toUpperCase()"
+                                       title="Only letters and numbers allowed"
+                                       maxlength="12" />
+                            </div>
+                            <span class="text-danger" asp-validation-for="RationCardNumber"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">परिवार मोबाइल नंबर <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input asp-for="FamilyMobileNumber" class="form-control" required
+                                       maxlength="10" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number." />
+                            </div>
+                            <span class="text-danger" asp-validation-for="FamilyMobileNumber"></span>
+                        </div>
+
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">सहायक दस्तावेज़ का प्रकार <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-file-alt"></i></span>
+                                <select class="form-select" name="DocumentType" required>
+                                    <option value="Affidavit">आवेदन / शपथ पत्र</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">दस्तावेज़ (Declaration & Report) <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-file-pdf"></i></span>
+                                <input type="file" class="form-control" id="DocumentPath" name="DocumentPath"
+                                       accept=".pdf" required onchange="validateFile(this, 'fileError1')" />
+                            </div>
+                            <input type="hidden" id="UploadedFilePath" name="UploadedFilePath" />
+                            <small id="fileError1" class="text-danger" style="display: none;"></small>
+                        </div>
+
+                        
+
+                       
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">घर का पता</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <textarea class="form-control" name="Address" 
+                                           oninput="validateAddress(this)"></textarea>
+                            </div>
+                           
+                            <span id="addressError" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <hr class="hrseparator" color="red">
+                    </div>
+                    <div class="cards">
+                        <i class="fa-solid fa-folder-open"></i> <b>परिवार के मुखिया का विवरण जोड़ें</b>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">अंग्रेजी में नाम <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" name="HeadNameEnglish" asp-for="HeadNameEnglish" id="HeadNameEnglish" onblur="translateToHindi()" />
+                            </div>
+                            <span asp-validation-for="HeadNameEnglish" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">हिंदी में नाम <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" name="HeadNameHindi" asp-for="HeadNameHindi" id="HeadNameHindi" />
+                            </div>
+                            <span asp-validation-for="HeadNameHindi" class="text-danger"></span>
+                        </div>
+
+                        <script>
+                            function translateToHindi() {
+                                const text = document.getElementById("HeadNameEnglish").value.trim();
+                                if (!text) return;
+
+                                fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(text)}&itc=hi-t-i0-und&num=1`)
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data[0] === "SUCCESS" && data[1][0][1].length > 0) {
+                                            document.getElementById("HeadNameHindi").value = data[1][0][1][0];
+                                        }
+                                    })
+                                    .catch(err => {
+                                        console.error("Hindi transliteration failed:", err);
+                                    });
+                            }
+                        </script>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">माता/पिता/पति का नाम <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-university"></i></span>
+                                <select class="form-select" name="GuardianRelation" style="flex: 1; max-width: 33%;">
+                                    <option value="पुत्र">पुत्र</option>
+                                    <option value="पुत्री">पुत्री</option>
+                                    <option value="पति">पति</option>
+                                </select>
+                                <input type="text" class="form-control" name="GuardianName" asp-for="GuardianName">
+                            </div>
+                            <span asp-validation-for="GuardianName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">सम्बधी के साथ संबध <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <select class="form-select" name="Relation" required>
+                                    <option selected="selected" disabled>-- चयन करें --</option>
+                                    @if (ViewBag.Relations != null)
+                                    {
+                                        foreach (var relation in ViewBag.Relations)
+                                        {
+                                            <option value="@relation.Name">@relation.Name (@relation.EnglishName)</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No Data Available</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">जन्म तिथि <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                <input type="date" class="form-control" name="DateOfBirth" asp-for="DateOfBirth" />
+                            </div>
+                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">मोबाइल न.<span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input asp-for="MobileNumber" class="form-control"  maxlength="10" pattern="\d{10}" />
+                            </div>
+                            <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">लिंग <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <select class="form-select" name="Gender">
+                                    <option value="">-- Select --</option>
+                                    <option value="पुरुष">पुरुष</option>
+                                    <option value="स्त्री">स्त्री</option>
+                                    <option value="अन्य">अन्य</option>
+                                </select>
+
+                            </div>
+                            <span class="text-danger" asp-validation-for="Gender"></span>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">दर्ज करने का आधार <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                                <select class="form-select" name="RegistrationBasis">
+                                    <option selected="selected" value="">-- Select --</option>
+                                    <option value="जन्म">जन्म</option>
+                                    <option value="विवाह">विवाह</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">रेफ न.</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-clipboard"></i></span>
+                                <input type="text" class="form-control" name="RefrenceNumber" />
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">शैक्षणिक योग्यता<span style="color: red;">*</span> </label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-graduation-cap"></i></span>
+                                <select class="form-select" name="EducationQualification">
+                                    <option selected="selected" value="साक्षर">साक्षर</option>
+                                    <option value="निरक्षर">निरक्षर</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">आजीविका का साधन<span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
+                                <select class="form-select" name="Occupation" required>
+                                    <option selected="selected" disabled>-- चयन करें --</option>
+                                    @if (ViewBag.Occupations != null)
+                                    {
+                                        foreach (var occupation in ViewBag.Occupations)
+                                        {
+                                            <option value="@occupation.Name">@occupation.Name (@occupation.EnglishName)</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No Data Available</option>
+                                    }
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="Occupation"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">वर्ग<span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
+                                <select class="form-select" name="CasteCategory" asp-for="CasteCategory">
+                                    <option selected="selected" value="">-- Select --</option>
+                                    <option value="अन्य पिछड़ा वर्ग">अन्य पिछड़ा वर्ग</option>
+                                    <option value="अनुसूचित जन जाति">अनुसूचित जन जाति</option>
+                                    <option value="अनुसूचित जाति">अनुसूचित जाति </option>
+                                    <option value="अल्पसंख्यक">अल्पसंख्यक</option>
+                                    <option value="सामान्य">सामान्य</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="CasteCategory"></span>
+                        </div>
+
+                    </div>
+                    <hr>
+                    <div class="row">
+                       <div class="col-md-3 mb-4">
+                           <label class="form-label">धर्म <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-heart"></i></span>
+                                <select class="form-select" name="Religion" asp-for="Religion">
+                                    <option selected="selected" value="">-- Select --</option>
+                                    <option value="हिंदू">हिंदू</option>
+                                    <option value="मुस्लिम">मुस्लिम</option>
+                                    <option value="सिख">सिख</option>
+                                    <option value="ईसाई">ईसाई</option>
+                                    <option value="बोध">बोध</option>
+                                    <option value="जैन">जैन</option>
+                                    <option value="पारसी">पारसी</option>
+                                    <option value="अन्य">अन्य</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="Religion"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">आधार नo</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-barcode"></i>
+                                </span>
+                                <input asp-for="AadharNumber" class="form-control" required maxlength="12" pattern="\d{12}" />
+                            </div>
+                            <span asp-validation-for="AadharNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 mb-4">
+                            <label class="form-label">दस्तावेज (Bonafide Himachali) <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-certificate"></i></span>
+                                <input type="file" class="form-control" name="BonofideDocumentPath" id="BonafideDocumentPath"
+                                       accept=".pdf" required onchange="validateFile(this, 'fileError2')" />
+                            </div>
+                            <small id="fileError2" class="text-danger" style="display: none;"></small>
+                        </div>
+                       
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <label class="form-label">टिप्पणियां</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-comment"></i></span>
+                            <textarea class="form-control" name="Comments"></textarea>
+                        </div>
+                    </div>
+                    <script>
+
+
+                            function toggleBPLFields() {
+                            const categoryDropdown = document.getElementById("categoryDropdown");
+                            const bplNumberField = document.getElementById("bplFields");
+                            const bplYearField = document.getElementById("bplFieldsYear");
+
+
+                            if (categoryDropdown.value === "BPL") {
+                                 bplNumberField.style.display = "block";
+                                 bplYearField.style.display = "block";
+                                // Enable BPL fields for submission
+                                document.querySelector("[name='BPLNumber']").required = true;
+                                document.querySelector("[name='BPLSameekshaYear']").required = true;
+                            } else {
+                                 bplNumberField.style.display = "none";
+                                bplYearField.style.display = "none";
+                                // Clear and disable BPL fields before submission
+                                document.querySelector("[name='BPLNumber']").value = "";
+                                document.querySelector("[name='BPLSameekshaYear']").value = "";
+                                document.querySelector("[name='BPLNumber']").removeAttribute("required");
+                                document.querySelector("[name='BPLSameekshaYear']").removeAttribute("required");
+                            }
+                        }
+
+                        // Prevent BPL fields from submitting if APL is selected
+                        document.querySelector("form").addEventListener("submit", function (event) {
+                            var categoryDropdown = document.getElementById("categoryDropdown");
+                            if (categoryDropdown.value === "APL") {
+                                document.querySelector("[name='BPLNumber']").remove();
+                                document.querySelector("[name='BPLSameekshaYear']").remove();
+                            }
+                        });
+
+
+
+                    </script>
+
+                    <button type="submit" class="btn btn-outline-success mt-2">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function validateFile(input, errorId) {
+        const file = input.files[0];
+        const maxSize = 2 * 1024 * 1024; // 2MB
+        const errorElement = document.getElementById(errorId);
+
+        if (file) {
+            const fileName = file.name.toLowerCase();
+            const fileSize = file.size;
+            const allowedExtension = /\.pdf$/i;
+
+            // Check file extension
+            if (!allowedExtension.test(fileName)) {
+                errorElement.textContent = "केवल PDF फ़ाइल अपलोड करें।";
+                errorElement.style.display = "block";
+                input.value = ""; // Reset file input
+                return;
+            }
+
+            // Check file size
+            if (fileSize > maxSize) {
+                errorElement.textContent = "फ़ाइल का आकार 2MB से अधिक नहीं हो सकता।";
+                errorElement.style.display = "block";
+                input.value = ""; // Reset file input
+                return;
+            }
+
+            // Clear error if valid
+            errorElement.textContent = "";
+            errorElement.style.display = "none";
+        }
+    }
+</script>
+<script>
+    function toggleForm(type) {
+        let form = document.getElementById('newFamilyForm');
+        if (type === 'new') {
+            form.style.display = 'block';
+        } else {
+            form.style.display = 'none';
+            form.reset(); // Reset form fields when switching
+        }
+    }
+</script>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

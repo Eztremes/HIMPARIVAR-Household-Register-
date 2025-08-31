@@ -8,19 +8,11 @@ namespace MyApp.Models
     public class RegisterTable
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)] // Prevents auto-increment
+        
         public int Id { get; set; }
 
-        public RegisterTable()
-        {
-            Id = GenerateUniqueId(); // Generates a unique 8-digit ID
-        }
+        public int ParivarId { get; set; }
 
-        private static int GenerateUniqueId()
-        {
-            Random random = new Random();
-            return random.Next(10000000, 99999999); // Generates an 8-digit random number
-        }
 
         [Required(ErrorMessage = "गाँव चयन करना आवश्यक है।")]
         public string Village { get; set; }
@@ -59,7 +51,7 @@ namespace MyApp.Models
 
         [Required(ErrorMessage = "दस्तावेज़ अपलोड करें।")]
         [RegularExpression(@"^.+\.pdf$", ErrorMessage = "केवल PDF फ़ाइल की अनुमति है।")]
-        public string DocumentPath { get; set; }
+        public byte[] DocumentPath { get; set; }
 
         public string? Address { get; set; }
 
@@ -117,9 +109,11 @@ namespace MyApp.Models
 
         [Required(ErrorMessage = "दस्तावेज़ (Bonafide Himachali) आवश्यक है।")]
         [RegularExpression(@"^.+\.pdf$", ErrorMessage = "केवल PDF फ़ाइल की अनुमति है।")]
-        public string BonofideDocumentPath { get; set; }
+        public byte[] BonofideDocumentPath { get; set; }
 
         public string? Comments { get; set; }
+
+        public required ICollection<Member> Members { get; set; }
     }
 }
 

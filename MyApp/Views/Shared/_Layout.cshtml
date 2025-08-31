@@ -40,17 +40,18 @@
 
             .sidebar a {
                 color: black;
-                text-decoration: none;
-                padding: 10px;
+                padding: 10px 15px;
                 display: block;
                 border: 1px solid #ccc;
                 border-radius: 5px;
-                margin: 5px 0;
+                text-align: left;
+             
             }
 
                 .sidebar a:hover {
                     background-color: green;
                     color: white;
+                    text-decoration:underline;
                 }
 
             .sidebar img {
@@ -112,9 +113,9 @@
             }
 
 
-            .collapse{
+            .collapse a{
 
-                padding-right:20px;
+                padding-left:40px;
             }
 
       
@@ -131,7 +132,7 @@
             <!-- Logo Image -->
            <div class="text-center">
                 <img src="~/img/2.png"  alt="My Logo" class="img-fluid"  />
-                <a href=" /Home/Dashboard"><b>Home</b></a>
+                <a href=" /Home/Dashboard"><i class="fa-solid fa-home"></i></i> <b>Home</b></a>
              </div>
                  <!-- Sidebar Links -->
                  <ul class="nav flex-column">
@@ -145,12 +146,11 @@
                             </a>
                             <div class="collapse" id="parivarRegister">
 
-                                    <a href="/Register/ParivarRegister" class="nav-link ms-3">
+                                    <a href="/Register/ParivarRegister" class="nav-link  ">
                                 
                                         <i class="fa-solid fa-user-plus" style="font-size: 20px; margin-right: 8px;"></i>
                                         Parivar Register
                                     </a>
-                        
                             </div>
                         </li>
 
@@ -162,13 +162,13 @@
                         </a>
                     <div class="collapse" id="managementSubmenu">
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-user-check" style="font-size: 20px; margin-right: 8px;"></i>Verification</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-user-check" style="font-size: 20px; margin-right: 8px;"></i>Verification</a>
 
-                            <a href="#" class="nav-link ms-3">  <i class="fa-solid fa-people-arrows" style="font-size: 20px; margin-right: 8px;"></i>Parivar Separation</a>
+                            <a href="#" class="nav-link  ">  <i class="fa-solid fa-people-arrows" style="font-size: 20px; margin-right: 8px;"></i>Parivar Separation</a>
 
-                            <a href="#" class="nav-link ms-3"><i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Cattle Registration for Families Non-Registered in e Parivar</a>
+                            <a href="/Cattle/AddCattle"class="nav-link  "><i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Cattle Registration for Families </a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Data Verification Dashboard</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Data Verification Dashboard</a>
                     </div>
                 </li>
 
@@ -179,23 +179,26 @@
                     </a>
                     <div class="collapse" id="report">
                             
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-copy" style="font-size: 20px; margin-right: 8px;"></i>Parivar Copy</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-copy" style="font-size: 20px; margin-right: 8px;"></i>Parivar Copy</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>BPL Certificate</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>BPL Certificate</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pen" style="font-size: 20px; margin-right: 8px;"></i>BPL Report</a>
+                        <a href="/Reports/BPLReports" class="nav-link  ">
+                            <i class="fa-solid fa-file-pen" style="font-size: 20px; margin-right: 8px;"></i>
+                            BPL Report
+                        </a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-user-plus" style="font-size: 20px; margin-right: 8px;"></i>Parivar register Report</a>
+                        <a href="/Reports/ParivarReport" class="nav-link  "> <i class="fa-solid fa-user-plus" style="font-size: 20px; margin-right: 8px;"></i>Parivar register Report</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-list-alt" style="font-size: 20px; margin-right: 8px;"></i>Goshwara</a>
+                        <a href="/Reports/Goshwara" class="nav-link  "> <i class="fa-solid fa-list-alt" style="font-size: 20px; margin-right: 8px;"></i>Goshwara</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-download" style="font-size: 20px; margin-right: 8px;"></i>Download Panchayat Data</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-download" style="font-size: 20px; margin-right: 8px;"></i>Download Panchayat Data</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-download" style="font-size: 20px; margin-right: 8px;"></i>Download Panchayat Register</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-download" style="font-size: 20px; margin-right: 8px;"></i>Download Panchayat Register</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-search" style="font-size: 20px; margin-right: 8px;"></i>Search Parivar Member</a>
+                            <a href="/Reports/SearchParivarMember" class="nav-link  "> <i class="fa-solid fa-search" style="font-size: 20px; margin-right: 8px;"></i>Search Parivar Member</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-user-plus" style="font-size: 20px; margin-right: 8px;"></i>Cattle Registration Report</a>
+                            <a href="/Reports/CattleReport" class="nav-link  "> <i class="fa-solid fa-user-plus" style="font-size: 20px; margin-right: 8px;"></i>Cattle Registration Report</a>
                     </div>
                 </li>
                 
@@ -208,9 +211,9 @@
                     </a>
                     <div class="collapse" id="request">
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Self eKYC Requests</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Self eKYC Requests</a>
 
-                            <a href="#" class="nav-link ms-3"><i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Citizen Greviences Requests</a>
+                            <a href="#" class="nav-link  "><i class="fa-solid fa-user-edit" style="font-size: 20px; margin-right: 8px;"></i>Citizen Greviences Requests</a>
                     </div>
                 </li>
 
@@ -226,15 +229,15 @@
                     </a>
                     <div class="collapse" id="bpl">
                             
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>Add Family to BPL List</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>Add Family to BPL List</a>
 
-                            <a href="#" class="nav-link ms-3"><i class="fa-solid fa-copy" style="font-size: 20px; margin-right: 8px;"></i>Remove Family from BPL List </a>
+                            <a href="#" class="nav-link  "><i class="fa-solid fa-copy" style="font-size: 20px; margin-right: 8px;"></i>Remove Family from BPL List </a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>BPL Sameeksa Report</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>BPL Sameeksa Report</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>Current BPL List</a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i>Current BPL List</a>
 
-                            <a href="#" class="nav-link ms-3"> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i> Add BPL Details </a>
+                            <a href="#" class="nav-link  "> <i class="fa-solid fa-file-pdf" style="font-size: 20px; margin-right: 8px;"></i> Add BPL Details </a>
                     </div>
                 </li>
                 
@@ -249,7 +252,7 @@
                 <h5 class="m-0:">
                     <b>परिवार रजिस्टर ( पंचायती राज विभाग )</b>
                 </h5>
-                <a href="/Account/Login" class="btn btn-danger">Logout</a>
+                <a href="/Account/Login" class="btn btn-outline-danger btn-sm float-end">Logout</a>
             </div>
       </div> 
       

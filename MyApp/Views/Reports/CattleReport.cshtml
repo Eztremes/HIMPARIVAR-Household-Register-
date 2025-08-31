@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Search Parivar Member";
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 70px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+    .content-wrapper {
+        margin-top: 60px;
+    }
+
+    .content.expanded {
+        margin-left: 50px;
+    }
+</style>
+<div class="content" id="content>">
+    <div class="col-sm-12">
+        <div class="card mt-0">
+            <div class="card-header">
+                <span><i class="fas fa-folder-open"></i>&nbsp; <strong>परिवार सदस्य के स्थानान्तरण का पता लगाएं</strong></span>
+                <a href="/Home/Dashboard" class="btn btn-sm btn-outline-danger float-end">Back</a>
+            </div>
+
+            <div class="card-body">
+                <div class="search-section">
+                    <div class="mb-3">
+                        <label><input type="radio" checked> Search by Member ID / Aadhaar Number</label>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-list-numeric"></i></span>
+                        <input type="text" id="memberIdSearch" maxlength="12" class="form-control" placeholder="Enter Member ID or Aadhaar Number">
+                        <button class="btn btn-outline-success btn-sm" onclick="searchMember()">Get Details</button>
+                    </div>
+
+                    <div id="searchResult" class="table-responsive"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function searchMember() {
+        const memberId = document.getElementById("memberIdSearch").value.trim();
+
+        if (!memberId) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Input Required',
+                text: 'Please enter a Member ID or Aadhaar Number'
+            });
+            return;
+        }
+
+        fetch(`/Reports/GetMemberById?memberId=${encodeURIComponent(memberId)}`)
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById("searchResult");
+
+                if (data.success && data.data) {
+                    const member = data.data;
+
+                    resultDiv.innerHTML = `
+                        <div class="card p-3 shadow-sm mt-3">
+                            <h5>Member Details</h5>
+                            <p><strong>Member ID:</strong> ${member.memberId}</p>
+                            <p><strong>Name:</strong> ${member.hindiName} (${member.englishName})</p>
+                            <p><strong>Gender:</strong> ${member.gender}</p>
+                            <p><strong>Mobile:</strong> ${member.mobile}</p>
+                            <p><strong>Parivar ID:</strong> ${member.parivarId}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="alert alert-danger mt-3">${data.message || 'No member found.'}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Something went wrong while fetching member data.'
+                });
+            });
+    }
+</script>

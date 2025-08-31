@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MyApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250327073711_Occupation")]
-    partial class Occupation
+    [Migration("20250604063028_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,6 +23,144 @@ namespace MyApp.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("MyApp.Models.Cattle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AnimalTypeId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IdentificationMark")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MobileNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Naam")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ParivarId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RegistrationNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Cattles");
+                });
+
+            modelBuilder.Entity("MyApp.Models.Member", b =>
+                {
+                    b.Property<int>("MemberId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MemberId"));
+
+                    b.Property<string>("Aadhaar")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CasteCategory")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("EnglishName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HindiName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IsHead")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LiteracyStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Mobile")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nrega")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Occupation")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ParivarId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RationCard")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("RegisterTableId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RegistrationBasis")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RegistrationReference")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RelatedPersonName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RelationType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Religion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("SupportDocumentPath")
+                        .HasColumnType("varbinary(max)");
+
+                    b.HasKey("MemberId");
+
+                    b.HasIndex("RegisterTableId");
+
+                    b.ToTable("Members");
+                });
 
             modelBuilder.Entity("MyApp.Models.Occupation", b =>
                 {
@@ -50,7 +188,10 @@ namespace MyApp.Migrations
             modelBuilder.Entity("MyApp.Models.RegisterTable", b =>
                 {
                     b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AadharNumber")
                         .IsRequired()
@@ -66,9 +207,9 @@ namespace MyApp.Migrations
                     b.Property<DateOnly?>("BPLSameekshaYear")
                         .HasColumnType("date");
 
-                    b.Property<string>("BonofideDocumentPath")
+                    b.Property<byte[]>("BonofideDocumentPath")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("CasteCategory")
                         .IsRequired()
@@ -84,9 +225,9 @@ namespace MyApp.Migrations
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
-                    b.Property<string>("DocumentPath")
+                    b.Property<byte[]>("DocumentPath")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("DocumentType")
                         .IsRequired()
@@ -138,6 +279,9 @@ namespace MyApp.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ParivarId")
+                        .HasColumnType("int");
+
                     b.Property<string>("RationCardNumber")
                         .HasColumnType("nvarchar(max)");
 
@@ -187,6 +331,18 @@ namespace MyApp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Relations");
+                });
+
+            modelBuilder.Entity("MyApp.Models.Member", b =>
+                {
+                    b.HasOne("MyApp.Models.RegisterTable", null)
+                        .WithMany("Members")
+                        .HasForeignKey("RegisterTableId");
+                });
+
+            modelBuilder.Entity("MyApp.Models.RegisterTable", b =>
+                {
+                    b.Navigation("Members");
                 });
 #pragma warning restore 612, 618
         }

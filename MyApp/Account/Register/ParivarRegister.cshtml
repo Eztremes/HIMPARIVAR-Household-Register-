@@ -1,0 +1,85 @@
+﻿<style>
+    .content {
+     
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 70px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        padding: 20px;
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+        .content.expanded {
+            margin-left: 50px;
+        }
+
+    .centered {
+        text-align: center;
+    }
+
+    .card {
+        border-radius: 30px;
+        color: darkblue;
+    }
+
+    .btn-white {
+        background-color: white;
+        color: black;
+        border: 1px solid black; /* Black border */
+    }
+
+        .btn-white:hover {
+            background-color: cornflowerblue; /* Green on hover */
+            color: white; /* Text color change to white on hover */
+        }
+</style>
+
+<div class="content" id="content">
+    <div class="card">
+        <div class="card-header">
+
+            <i class="fas-fa-folder"></i><strong>Parivar Register Updation</strong>
+            <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
+
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title"> New Parivar</h5>
+                        <p><strong style="color: green;">Add New Parivar</strong></p>
+                        <p>Click here to add a new Parivar along with Head of Family details.</p>
+                        <a href="/Register/AddParivar" class="btn btn-white">Add New Parivar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Update Parivar Register</h5>
+                        <p><strong style="color: red;">Total Parivar <span id="totalParivar">Loading...</span></strong></p>
+                        
+                        <p>Click here to edit a Parivar and add or edit members in the existing Parivar.</p>
+                        <a href="/Register/EditParivar" class="btn btn-white">Open Parivar Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/Register/GetTotalParivar')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("totalParivar").innerText = data;
+            });
+    });
+</script>

@@ -1,0 +1,468 @@
+﻿@model MyApp.Models.Member
+
+
+
+ <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content {
+      
+        background-color: red;
+        right: 10px;
+        left: -40px;
+        position: absolute;
+        top: 60px;
+        margin-left: 300px; /* Adjust this value to set the width of the sidebar */
+        
+        background-color: white;
+        transition: margin-left 0.3s ease-in-out;
+        max-width: 100%;
+    }
+
+        .content.expanded {
+            margin-left: 50px;
+        }
+
+    .content-wrapper {
+        margin-top: 60px;
+    }
+    .centered {
+        text-align: center;
+    }
+
+    .card {
+       
+        
+       
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
+    }
+
+    
+
+    #newFamilyFor {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .cards {
+        padding: 10px;
+        border: 0.5px solid darkblue;
+        background-color: white;
+        border-radius: 10px;
+    }
+
+    .row {
+        padding-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    /* Additional Styling for BPL Fields */
+    .bplFields {
+        margin-top: -11px;
+        padding-top: 10px;
+    }
+</style>
+
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="content" id="content">
+  <div class="card mt-4">
+      
+
+            <div class="card-header">
+                <i class="fas fa-folder"></i> <strong>परिवार सदस्य दर्ज़ करने का फॉर्म</strong>
+                <button class="btn btn-outline-danger btn-sm float-end" onclick="history.back()">Back</button>
+            </div>
+         
+            
+    <div class="card-body">
+          
+       <form asp-controller="AddMembers" asp-action="RegisterMembers" method="post" enctype="multipart/form-data" id="addMemberForm">
+         <div class="row">
+     
+
+
+                <div style="display:none">
+                    <label>परिवार</label>
+               
+                    <div class="combo-input" >
+                        <i class="fas fa-sitemap"></i>
+                        <select asp-for="ParivarId" class="form-control" asp-items="ViewBag.ParivarList" id="parivarDropdown">
+                            <option value="">परिवार चुनें</option>
+                        </select>
+                    </div>
+                </div>
+
+                           
+                
+                    <div class="col-md-3 mb-4">
+                        <label class="form-label">अंग्रेजी में नाम <span style="color: red;">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" name="EnglishName" asp-for="EnglishName" id="EnglishName" onblur="translateToHindi()" />
+                        </div>
+                        <span asp-validation-for="EnglishName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3 mb-4">
+                        <label class="form-label">हिंदी में नाम <span style="color: red;">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" name="HindiName" asp-for="HindiName" id="HindiName" />
+                        </div>
+                        <span asp-validation-for="HindiName" class="text-danger"></span>
+                    </div>
+
+                    <script>
+                        function translateToHindi() {
+                            const text = document.getElementById("EnglishName").value.trim();
+                            if (!text) return;
+
+                            fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(text)}&itc=hi-t-i0-und&num=1`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data[0] === "SUCCESS" && data[1][0][1].length > 0) {
+                                        document.getElementById("HindiName").value = data[1][0][1][0];
+                                    }
+                                })
+                                .catch(err => {
+                                    console.error("Hindi transliteration failed:", err);
+                                });
+                        }
+                    </script>
+
+          
+                    <div class="col-md-3 mb-4">
+                     <label class="form-label">सम्बधी के साथ संबध <span style="color: red;">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <select class="form-select" name="RelationType">
+                                  <option selected="selected" disabled>-- चयन करें --</option>
+                                   @if (ViewBag.Relations != null)
+                                     {
+                                     foreach (var relation in ViewBag.Relations)
+                                       {
+                                        <option value="@relation.Name">@relation.Name (@relation.EnglishName)</option>
+                                         }
+                                       }
+                                   else
+                                      {
+                                      <option disabled>No Data Available</option>
+                                            }
+                                </select>
+                         </div>
+                    </div>
+
+                    <div class="col-md-3 mb-4">
+                        <label>संबंधित व्यक्ति का नाम</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
+                            <select asp-for="RelatedPersonName" class="form-control" id="memberDropdown">
+                                <option value="">व्यक्ति चुनें</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                 <div class="col-md-3 mb-4">
+                    <label>जन्म तिथि</label>
+                    <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-calendar"></i> </span>
+                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                 <div class="col-md-3 mb-4">
+                    <label>लिंग</label>
+                    <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-user"></i> </span>
+                        <select asp-for="Gender" class="form-control">
+                            <option value="">-- चयन करें --</option>
+                            <option value="स्त्री">स्त्री</option>
+                            <option value="पुरुष">पुरुष</option>
+                            <option>अन्य</option>
+                        </select>
+                    </div>
+                </div>
+
+                 <div class="col-md-3 mb-4">
+                    <label>साक्षरता स्थिति</label>
+                        <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-list"></i> </span>
+                        <select asp-for="LiteracyStatus" class="form-control">
+                       
+                            <option value="साक्षर">साक्षर</option>
+                            <option value="निरक्षर">निरक्षर</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                     <div class="col-md-3 mb-4">
+                        <label>आजीविका का साधन *</label>
+                        <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-tools"></i> </span>
+                            <select class="form-select" name="Occupation" asp-for="Occupation">
+                                            <option selected="selected" disabled>-- चयन करें --</option>
+                                            @if (ViewBag.Occupations != null)
+                                            {
+                                                foreach (var occupation in ViewBag.Occupations)
+                                                {
+                                                    <option value="@occupation.Name">@occupation.Name (@occupation.EnglishName)</option>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <option disabled>No Data Available</option>
+                                            }
+                           </select>
+                        </div>
+                    </div>
+
+
+                     <div class="col-md-3 mb-4">
+                        <label>परिवार प्रमुख</label>
+                        <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-shield"></i> </span>
+                            <select asp-for="IsHead" class="form-control">
+                                <option value="नहीं">नहीं</option>
+                                
+                            </select>
+                        </div>
+                    </div>
+
+                     <div class="col-md-3 mb-4">
+                        <label> वर्ग</label>
+                        <div class="input-group">
+                            <span class="input-group-text"> <i class="fas fa-users"></i> </span>
+                            <select asp-for="CasteCategory" class="form-select" name="CasteCategory">
+                                <option value="">-- चयन करें --</option>
+                                <option value="अन्य पिछड़ा वर्ग">अन्य पिछड़ा वर्ग</option>
+                                <option value="अनुसूचित जन जाति">अनुसूचित जन जाति</option>
+                                <option value="अनुसूचित जाति">अनुसूचित जाति</option>
+                                <option value="अल्पसंख्यक">अल्पसंख्यक</option>
+                                <option value="सामान्य">सामान्य</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                     <div class="col-md-3 mb-4">
+                        <label>पंजीकरण का आधार</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user-check"></i></span>
+                            <select class="form-select" name="RegistrationBasis">
+                                <option selected="selected" value="">-- Select --</option>
+                                <option value="जन्म">जन्म</option>
+                                <option value="विवाह">विवाह</option>
+                            </select>
+                        </div>
+                    </div>
+
+                     <div class="col-md-3 mb-4">
+                        <label>पंजीकरण सन्दर्भ</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-key"></i></span>
+                            <input asp-for="RegistrationReference" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 mb-4">
+                        <label>समर्थन दस्तावेज़</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-file-upload"></i></span>
+                            <input type="file" name="supportDocument" class="form-control" />
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-md-3 mb-4">
+                        <label>टिप्पणियाँ</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-comments"></i></span>
+                            <textarea asp-for="Remarks" class="form-control"></textarea>
+                        </div>
+                    </div>
+            
+            
+                    
+                    <div class="card-header">
+                        <i class="fas fa-folder"></i> <strong>अतिरिक्त विवरण:</strong>
+                       
+                    </div>
+
+                    <div class="row">
+                                <div class="col-md-3 mb-4">
+                            <label>मोबाइल</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                <input asp-for="Mobile" class="form-control" />
+                            </div>
+                        </div>
+
+                         <div class="col-md-3 mb-4">
+                                    
+                            <label>आधार</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                <input asp-for="Aadhaar" class="form-control" />
+                            </div>
+                        </div>
+
+                                <div class="col-md-3 mb-4">
+                            <label>राशन कार्ड</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <input asp-for="RationCard" class="form-control" />
+                            </div>
+                        </div>
+
+                                <div class="col-md-3 mb-4">
+                            <label>नरेगा</label>
+                            <div class="input-group">
+                                <span class="input-group-text"> <i class="fas fa-id-badge"></i></span>
+                               
+                                <input asp-for="Nrega" class="form-control" />
+                            </div>
+                        </div>
+
+                                <div class="col-md-3 mb-4">
+                            <label>धर्म <span style="color: red;">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-place-of-worship"></i></span>
+                                <select class="form-select" asp-for="Religion" name="Religion">
+                                    <option value="">-- चयन करें --</option>
+                                    <option value="हिंदू">हिंदू</option>
+                                    <option value="मुस्लिम">मुस्लिम</option>
+                                    <option value="सिख">सिख</option>
+                                    <option value="ईसाई">ईसाई</option>
+                                    <option value="बोध">बोध</option>
+                                    <option value="जैन">जैन</option>
+                                    <option value="पारसी">पारसी</option>
+                                    <option value="अन्य">अन्य</option>
+                                </select>
+                            </div>
+                            <span class="text-danger" asp-validation-for="Religion"></span>
+                       </div>
+
+                    </div>
+
+            <div class="form-buttons">
+            <button type="submit" class="btn btn-outline-success">परिवार सदस्य दर्ज करें</button>
+            <button type="button" class="btn btn-outline-danger" onclick="history.back()">Back</button>
+          </div>
+        </div>
+       </form>
+
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@*script to connect both slect dropdown in edit parivar and registermembers*@
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var savedParivarId = localStorage.getItem("selectedParivarId");
+        if (savedParivarId) {
+            var dropdown = document.getElementById("parivarDropdown");
+            dropdown.value = savedParivarId;
+
+            // Optional: trigger change event if needed
+            dropdown.dispatchEvent(new Event('change'));
+        }
+    });
+</script>
+
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+    var parivarId = localStorage.getItem("selectedParivarId");
+
+    if (parivarId) {
+        // Optional: set selected ParivarId in a dropdown
+        var parivarDropdown = document.getElementById("parivarDropdown");
+        if (parivarDropdown) {
+            parivarDropdown.value = parivarId;
+        }
+
+        // Fetch members from controller
+        fetch('/AddMembers/GetMembersByParivarId?parivarId=' + parivarId)
+            .then(response => response.json())
+            .then(data => {
+                var memberDropdown = document.getElementById("memberDropdown");
+
+                if (memberDropdown) {
+                    memberDropdown.innerHTML = '<option value="">व्यक्ति चुनें</option>';
+                    data.forEach(member => {    
+                        var option = document.createElement("option");
+                        option.value = member.hindiName;       
+                        option.text = member.hindiName;      
+                        memberDropdown.appendChild(option);
+                    });
+                }
+            })
+            .catch(error => console.error('Fetch error:', error));
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.getElementById("addMemberForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const form = this;
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            console.log("Response status:", response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log("Response data:", data);
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'सफलता!',
+                    text: 'सदस्य सफलतापूर्वक जोड़ा गया।',
+                    confirmButtonText: 'ठीक है'
+                }).then(() => {
+                    form.reset();
+                    // optionally reload page or update UI here
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'त्रुटि!',
+                    text: data.message || 'कुछ गलत हुआ। कृपया पुनः प्रयास करें।',
+                    confirmButtonText: 'ठीक है'
+                });
+            }
+        })
+        .catch(error => {
+            console.error("Form submission error:", error);
+            Swal.fire({
+                icon: 'error',
+                title: 'सर्वर त्रुटि!',
+                text: 'प्रस्तुत करते समय कुछ गलत हो गया।',
+                confirmButtonText: 'ठीक है'
+            });
+        });
+    });
+</script>

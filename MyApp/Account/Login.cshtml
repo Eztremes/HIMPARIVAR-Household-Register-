@@ -1,0 +1,223 @@
+﻿@model MyApp.Models.Login
+<style>
+    body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+}
+
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid seagreen;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(75, 71, 71, 0.3), -5px -5px 10px rgba(0, 0, 0, 0.3);
+    background-color: white;
+    text-align: center;
+    max-height: 95vh; /* ensures it never goes beyond screen */
+    overflow-y: auto; /* just in case */
+    overflow: hidden;
+}
+
+.login-container img {
+    max-height: 210px;
+    width: 340px;
+    margin-bottom: 10px;
+}
+
+.navbar-container{
+    display: none;
+}
+
+.sidebar{
+    display: none;
+}
+
+.input-group {
+    position: relative;
+    width: 90%;
+    margin: 10px auto;
+}
+
+
+    .input-group i {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        color: #888;
+        pointer-events: auto;
+        font-size: 16px;
+        cursor: pointer;
+
+    }
+
+    .captcha-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 15px auto;
+        width: 90%;
+        background-color: #f1f1f1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .captcha-label {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .captcha-question {
+        font-weight: bold;
+        font-size: 16px;
+        color: #333;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    .captcha-input {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        width: 60%;
+    }
+
+
+
+.input-group input {
+    width: 100%;
+    padding: 10px 10px 10px 35px; /* left padding for icon */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+
+#btn-form{
+    display:block;
+    margin: 10px;
+    padding: 6px;
+    width: 97%;
+    border: 1px solid grey;
+}
+#btn-form:hover{
+    background-color: green;
+}
+.captcha{
+    width: 70%;
+}
+.refresh-captcha {
+    margin-left: 10px;
+    color: #555;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+.error{
+    color: red;
+}
+
+.refresh-captcha:hover {
+    color: #007bff;
+    transform: rotate(180deg);
+}
+
+
+.captcha-box {
+    animation: fadeIn 0.5s ease-in;
+}
+
+
+
+    .captcha-input {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .captcha-label {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .input-group input {
+        font-size: 13px;
+    }
+
+    #btn-form {
+        width: 100%;
+    }
+}
+</style>
+
+
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<div class="login-container">
+    <img src="~/img/1.jpg" alt="My Logo" class="img-fluid" />
+
+    <h2>Parivar Register Login</h2>
+
+    <form asp-action="Login" method="post">
+        <div class="input-group">
+            <i class="fas fa-university"></i>
+            <input asp-for="UserID" placeholder="UserID" />
+        </div>
+        <span asp-validation-for="UserID" class="error"></span>
+
+        <div class="input-group">
+            <i class="fas fa-eye" id="togglePassword"></i>
+            <input asp-for="Password" type="password" placeholder="Password" id="passwordInput" />
+        </div>
+        <span asp-validation-for="Password" class="error"></span>
+
+        <div class="captcha-box">
+            <label class="captcha-label">
+                <span class="captcha-question" id="captchaQuestion">
+                    @Context.Session.GetInt32("CaptchaNumber1") + @Context.Session.GetInt32("CaptchaNumber2") =
+                </span>
+                <input class="captcha-input" asp-for="CaptchaAnswer" placeholder="Enter CAPTCHA" />
+                <i class="fas fa-sync-alt refresh-captcha" id="refreshCaptcha" title="Refresh CAPTCHA"></i>
+            </label>
+        </div>
+
+        <span asp-validation-for="CaptchaAnswer" class="error"></span>
+
+        <button type="submit" id="btn-form" class="btn btn-light">Sign in</button>
+        <button type="button" id="btn-form" class="btn btn-light">Registration</button>
+    </form>
+</div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const togglePassword = document.getElementById("togglePassword");
+            const passwordInput = document.getElementById("passwordInput");
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener("click", function () {
+                    const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+                    passwordInput.setAttribute("type", type);
+                    this.classList.toggle("fa-eye");
+                    this.classList.toggle("fa-eye-slash");
+                });
+            }
+        });
+    </script>

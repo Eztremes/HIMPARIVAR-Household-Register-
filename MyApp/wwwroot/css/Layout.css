@@ -1,0 +1,157 @@
+﻿/* Sidebar Styles */
+.sidebar {
+    text-align: center;
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: whitesmoke;
+    padding-top: 20px;
+    color: black;
+    transition: 0.3s;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    z-index: 1030; /* above navbar */
+    flex-shrink: 0;
+}
+
+    .sidebar::-webkit-scrollbar {
+        width: 0; /* Hides the scrollbar */
+        background: transparent;
+    }
+
+    .sidebar.hidden {
+        width: 0;
+        overflow: hidden;
+        padding: 0;
+        transition: width 0.3s ease;
+    }
+
+    .sidebar a {
+        color: black;
+        padding: 10px 15px;
+        display: block;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        text-align: left;
+        margin: 5px 10px;
+    }
+
+        .sidebar a:hover {
+            background-color: green;
+            color: white;
+            text-decoration: underline;
+        }
+
+    .sidebar img {
+        width: 70px;
+        height: auto;
+        margin-bottom: 20px;
+        background-color: transparent;
+    }
+
+/* Navbar Box */
+.navbar-container {
+    background-color: whitesmoke;
+    color: darkblue;
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    z-index: 1040;
+    width: calc(100% - 250px);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: left 0.3s, width 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+}
+
+    .navbar-container.expanded {
+        left: 0;
+        width: 100%;
+    }
+
+/* Toggle Button */
+.toggle-btn {
+    display: flex;
+    width: 32px;
+    background: none;
+    border: none;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+/* White Button Styles with Black Border */
+.btn-white {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+}
+
+    .btn-white:hover {
+        background-color: green;
+        color: white;
+    }
+
+.collapse a {
+    padding-left: 40px;
+}
+
+/* Main content adjustment when sidebar hidden */
+.content-wrapper {
+    margin-left: 250px;
+    padding-top: 60px; /* height of navbar */
+    transition: margin-left 0.3s ease;
+}
+
+    .content-wrapper.expanded {
+        margin-left: 0;
+    }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        transition: left 0.3s ease;
+    }
+
+        .sidebar.show {
+            left: 0;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .navbar-container {
+        left: 0;
+        width: 100%;
+    }
+
+    .content-wrapper {
+        margin-left: 0;
+        padding-top: 56px;
+    }
+
+    /* Overlay for sidebar */
+    #overlay {
+        position: fixed;
+        display: none;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1025;
+    }
+
+        #overlay.show {
+            display: block;
+        }
+}

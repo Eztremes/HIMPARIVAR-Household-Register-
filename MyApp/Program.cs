@@ -22,6 +22,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Register}/{action=AddParivar}/{id?}");
+    pattern: "{controller=Separation}/{action=ParivarSeparation}/{id?}");
 
 app.Run();

@@ -26,16 +26,13 @@ namespace MyApp.Controllers
         }
 
 
-
-
-
-
-
         public IActionResult Create()
         {
             return View();
         }
        
+
+
         public IActionResult UpdateParivar()
         {
             return View();
